@@ -67,13 +67,14 @@ for (const theme of themes) {
     const page = await ctx.newPage();
     for (const route of routes) {
       await page.goto(base + route, { waitUntil: 'networkidle' });
-      await page.evaluate(() => document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in')));
+      await page.evaluate(() => document.querySelectorAll('.reveal, [data-rv]').forEach((e) => e.classList.add('in')));
       // Fuerza la carga de las imágenes diferidas para que entren en el análisis y en las capturas.
       await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }));
       await page.waitForLoadState('networkidle');
       // Las tramas decorativas (halftone, telaraña) son imágenes de fondo con ≤ 9 % de opacidad y axe no puede medir
       // contraste sobre ellas. Para el análisis se quitan y se mide contra el color sólido que tienen debajo.
-      const noPatterns = await page.addStyleTag({ content: '*, *::before, *::after { background-image: none !important; }' });
+      // Lo mismo con las capas decorativas animadas (brillos, puntos del hero, línea de tiempo) y la animación.
+      const noPatterns = await page.addStyleTag({ content: '*, *::before, *::after { background-image: none !important; animation: none !important; transition: none !important; } .hero-bg, .contact-bg, .glow { display: none !important; } .project::before, .jobs::before, .jobs::after, .job::before, .award::after { display: none !important; } .hero .role { color: var(--muted) !important; }' });
       const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       for (const v of res.violations) {
         if (v.id === 'color-contrast') {

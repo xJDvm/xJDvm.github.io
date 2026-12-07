@@ -3,6 +3,9 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { dict, paths, EMAIL, GITHUB, LINKEDIN, type Lang } from '../i18n';
 import { galleries } from '../lib/shots';
+import { chains, heroChain } from '../lib/chains';
+import Chain from './Chain.astro';
+import ToolBand from './ToolBand.astro';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -23,20 +26,25 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
 ---
 <Base lang={lang} alternates={alternates}>
   <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-bg" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i></div>
     <div class="wrap hero-grid">
       <div class="hero-main">
-        <p class="status"><span class="dot" aria-hidden="true"></span>{t.status}</p>
-        <h1 id="hero-h">Juan Diego Valdés M.<span class="role">{t.role}</span></h1>
-        <p class="lede">{t.lede}</p>
-        <p class="keywords">{t.keywords.map((k, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<span>{k}</span></>)}</p>
-        <div class="cta">
+        <p class="status" style="--d:0"><span class="dot" aria-hidden="true"></span>{t.status}</p>
+        <h1 id="hero-h" style="--d:1">Juan Diego Valdés M.<span class="role">{t.role}</span></h1>
+        <p class="lede" style="--d:2">{t.lede}</p>
+        <p class="keywords" style="--d:3">{t.keywords.map((k, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<span>{k}</span></>)}</p>
+        <div class="cta" style="--d:4">
           <a class="btn btn-primary" href="#proyectos">{t.ctaWork} <span aria-hidden="true">↓</span></a>
           <a class="btn btn-ghost" href={t.mailHref}>{t.ctaMail}</a>
           <a class="link-ext" href={GITHUB} rel="me noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
           <a class="link-ext" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <aside class="profile" aria-labelledby="profile-h">
+      <aside class="profile" aria-labelledby="profile-h" style="--d:3">
+        <div class="sys">
+          <p class="eyebrow">{t.sysH}</p>
+          <Chain icons={heroChain} labels />
+        </div>
         <p class="eyebrow" id="profile-h">{t.profileLabel}</p>
         <dl>
           {t.profile.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -44,15 +52,17 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
       </aside>
     </div>
     <div class="wrap">
-      <ul class="stats">
-        {t.stats.map((s) => <li><b>{s.v}</b><span>{s.l}</span></li>)}
+      <ul class="stats" style="--d:5">
+        {t.stats.map((s) => <li><b data-count>{s.v}</b><span>{s.l}</span></li>)}
       </ul>
     </div>
   </section>
 
+  <ToolBand label={t.toolsLabel} />
+
   <section id="proyectos" class="sec" aria-labelledby="proj-h">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-rv>
         <p class="sec-num">{t.projNum} /</p>
         <div>
           <h2 id="proj-h">{t.projH}</h2>
@@ -65,12 +75,13 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
 
       <ol class="projects">
         {projects.map((p) => (
-          <li class="project" data-area={p.area.join(' ')}>
+          <li class="project" data-area={p.area.join(' ')} data-rv>
             <div class="p-meta">
               <p class="p-year">{p.year}</p>
               <p class="p-kind">{p.kind}</p>
               <p class="p-role">{p.role}</p>
               <p class="p-areas">{p.area.map((a) => <span>{areaLabel[a]}</span>)}</p>
+              {chains[p.id] && <Chain icons={chains[p.id]} class="p-chain" />}
             </div>
             <div class="p-body">
               <h3>{p.caseKey ? <a href={paths.case(lang, p.caseKey)}>{p.title}</a> : p.title}</h3>
@@ -102,8 +113,8 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
 
       <h3 class="more-h">{t.moreH}</h3>
       <ul class="more">
-        {more.map((m) => (
-          <li>
+        {more.map((m, i) => (
+          <li data-rv style={`--d:${i % 3}`}>
             <span class="m-year">{m.year}</span>
             <div class="m-main">
               <h4>{m.caseKey ? <a href={paths.case(lang, m.caseKey)}>{m.title}</a> : m.title}</h4>
@@ -127,14 +138,14 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
 
   <section id="experiencia" class="sec sec-alt" aria-labelledby="exp-h">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-rv>
         <p class="sec-num">{t.expNum} /</p>
         <div><h2 id="exp-h">{t.expH}</h2></div>
       </header>
       <div class="exp-grid">
         <ol class="jobs">
           {t.jobs.map((j) => (
-            <li class="job">
+            <li class="job" data-rv>
               <p class="job-when">{j.when}</p>
               <div>
                 <h3>{j.title}</h3>
@@ -147,19 +158,19 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
           ))}
         </ol>
         <div class="exp-side">
-          <div class="side-block">
+          <div class="side-block" data-rv>
             <h3 class="eyebrow">{t.focusH}</h3>
             <ol class="focus">
               {t.focus.map(([h, p], i) => <li><span class="f-n" aria-hidden="true">0{i + 1}</span><div><b>{h}</b><p>{p}</p></div></li>)}
             </ol>
           </div>
-          <div class="side-block">
+          <div class="side-block" data-rv>
             <h3 class="eyebrow">{t.eduH}</h3>
             <ul class="edu">
               {t.education.map((e) => <li><b>{e.what}</b><span>{e.where}</span><span class="edu-when">{e.when}{e.status && ` · ${e.status}`}</span></li>)}
             </ul>
           </div>
-          <div class="side-block">
+          <div class="side-block" data-rv>
             <h3 class="eyebrow">{t.langsH}</h3>
             <ul class="langs">{t.langs.map(([l, v]) => <li><b>{l}</b> <span>{v}</span></li>)}</ul>
           </div>
@@ -170,13 +181,13 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
 
   <section id="stack" class="sec" aria-labelledby="stack-h">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-rv>
         <p class="sec-num">{t.stackNum} /</p>
         <div><h2 id="stack-h">{t.stackH}</h2><p class="sec-p">{t.stackP}</p></div>
       </header>
       <div class="stack-grid">
-        {t.stack.map(([g, items]) => (
-          <div class="stack-group">
+        {t.stack.map(([g, items], i) => (
+          <div class="stack-group" data-rv style={`--d:${i % 3}`}>
             <h3>{g}</h3>
             <ul class="tags">{items.map((s) => <li>{s}</li>)}</ul>
           </div>
@@ -186,7 +197,8 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
   </section>
 
   <section id="contacto" class="sec contact" aria-labelledby="contact-h">
-    <div class="wrap contact-in">
+    <div class="contact-bg" aria-hidden="true"><i class="glow g1"></i></div>
+    <div class="wrap contact-in" data-rv>
       <p class="sec-num">{t.contactNum} /</p>
       <h2 id="contact-h">{t.contactH}</h2>
       <p class="sec-p">{t.contactP}</p>

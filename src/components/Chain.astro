@@ -1,0 +1,19 @@
+---
+/* Recorrido animado: iconos reales unidos por una línea por la que viaja un pulso; cada pieza se enciende cuando
+   el pulso pasa. Decorativo (aria-hidden): el stack del proyecto ya está como texto. CSS puro; site.ts solo añade
+   .in-view para que corra cuando está en pantalla. Con reduced-motion queda estático. */
+import { iconSvg, iconKind, CLOUD_ICONS, type CloudIconName } from '../lib/cloud-icons';
+
+interface Props { icons: CloudIconName[]; labels?: boolean; class?: string; }
+const { icons, labels = false, class: cls = '' } = Astro.props;
+const n = icons.length;
+---
+<div class={`chain${labels ? ' chain-lg' : ''} ${cls}`} style={`--n:${n}`} data-chain aria-hidden="true">
+  <span class="ch-track"><i class="ch-pulse"></i></span>
+  {icons.map((ic, i) => (
+    <span class="ch-node" style={`--i:${i}`}>
+      <span class={`ch-ico k-${iconKind(ic)}`} set:html={iconSvg(ic, iconKind(ic) === 'aws' ? (labels ? 34 : 24) : (labels ? 18 : 13))} />
+      {labels && <span class="ch-lbl">{CLOUD_ICONS[ic].name.replace(/^(Amazon|AWS) /, '')}</span>}
+    </span>
+  ))}
+</div>

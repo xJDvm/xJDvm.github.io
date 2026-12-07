@@ -13,6 +13,43 @@ if ('IntersectionObserver' in window) {
   $$('main section[id]').forEach((s) => so.observe(s));
 }
 
+/* Movimiento al hacer scroll: aparición de bloques, recorridos animados solo en pantalla y contadores.
+   Con reduced-motion no se oculta nada ni se anima: el contenido queda en su estado final. */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && !reduced) {
+  document.documentElement.classList.add('rv');
+  const ro = new IntersectionObserver(
+    (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }),
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  );
+  $$('[data-rv]').forEach((el) => ro.observe(el));
+
+  const co = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)));
+  $$('[data-chain]').forEach((el) => co.observe(el));
+
+  /* Contadores: anima la parte numérica inicial («60 %», «4 años», «25»); el texto final ya está en el HTML. */
+  const no = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    no.unobserve(e.target);
+    const el = e.target as HTMLElement;
+    const full = el.textContent ?? '';
+    const m = full.match(/^(\d+)(.*)$/s);
+    if (!m) return;
+    const end = Number(m[1]);
+    const t0 = performance.now();
+    const dur = 1100;
+    el.setAttribute('aria-label', full);
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - t0) / dur);
+      el.textContent = `${Math.round(end * (1 - Math.pow(1 - p, 3)))}${m[2]}`;
+      if (p < 1) requestAnimationFrame(tick);
+      else { el.textContent = full; el.removeAttribute('aria-label'); }
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  $$('[data-count]').forEach((el) => no.observe(el));
+}
+
 /* Filtro de proyectos por área (mejora progresiva: sin JS se ven todos y no hay botones) */
 const filters = $('[data-filters]');
 if (filters) {
@@ -22,7 +59,11 @@ if (filters) {
   btns.forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.filter!;
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    items.forEach((it) => { it.hidden = k !== 'all' && !(it.dataset.area ?? '').split(' ').includes(k); });
+    items.forEach((it) => {
+      it.hidden = k !== 'all' && !(it.dataset.area ?? '').split(' ').includes(k);
+      /* Al filtrar, los proyectos visibles entran de nuevo con la misma animación */
+      if (!it.hidden && !reduced) { it.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => it.classList.add('in'))); }
+    });
   }));
 }
 

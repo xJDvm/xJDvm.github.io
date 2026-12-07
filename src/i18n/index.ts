@@ -26,6 +26,8 @@ export const paths = {
 export type Area = 'fullstack' | 'cloud' | 'ai';
 
 export type Project = {
+  /** Identificador estable (diagrama animado en src/lib/chains.ts). */
+  id: string;
   year: string;
   title: string;
   kind: string;
@@ -70,6 +72,8 @@ const es = {
   ctaMail: 'Escribirme',
   mailHref: mail('Oportunidad para Juan Diego'),
   profileLabel: 'Ficha rápida',
+  sysH: 'Cómo suelo construir',
+  toolsLabel: 'Herramientas con las que trabajo',
   profile: [
     ['Rol actual', 'Desarrollador de aplicaciones en una consultora de software (desde 2024)'],
     ['Enfoque', 'Full-stack, arquitectura serverless en AWS e integraciones'],
@@ -96,7 +100,7 @@ const es = {
   pointsLabel: 'Puntos clave',
   projects: [
     {
-      year: '2024 — 2026', title: 'Integración de mensajería para ventas B2B', kind: 'Backend serverless · cliente retail', role: 'Desarrollador principal',
+      id: 'messaging', year: '2024 — 2026', title: 'Integración de mensajería para ventas B2B', kind: 'Backend serverless · cliente retail', role: 'Desarrollador principal',
       area: ['cloud'],
       desc: 'Backend que conecta el canal de ventas a empresas de un cliente retail (en Respond.io) con sus sistemas internos. Cada evento de mensajes, contactos y conversaciones entra por API Gateway, se reparte por SNS a colas SQS independientes, lo procesa una Lambda y termina en Aurora PostgreSQL.',
       points: [
@@ -109,7 +113,7 @@ const es = {
       caseKey: 'respondio-aws',
     },
     {
-      year: '2025 — 2026', title: 'Formularios y panel de despachos', kind: 'Aplicación web · cliente retail', role: 'Desarrollador principal (en pareja)',
+      id: 'dispatch', year: '2025 — 2026', title: 'Formularios y panel de despachos', kind: 'Aplicación web · cliente retail', role: 'Desarrollador principal (en pareja)',
       area: ['fullstack'],
       desc: 'Formularios públicos de despacho a domicilio, retiro en tienda y confirmación, que se abren con enlaces cifrados generados por los flujos de mensajería, y un panel donde los asesores gestionan solicitudes y cotizaciones por cliente.',
       points: [
@@ -121,7 +125,7 @@ const es = {
       stack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'NextAuth', 'AWS Lambda', 'DynamoDB'],
     },
     {
-      year: '2026', title: 'SportApp · reservas de canchas', kind: 'Producto · backend y panel web', role: 'Autor del backend',
+      id: 'sportapp', year: '2026', title: 'SportApp · reservas de canchas', kind: 'Producto · backend y panel web', role: 'Autor del backend',
       area: ['fullstack'],
       desc: 'Plataforma para reservar canchas deportivas desde el móvil y administrarlas desde un panel web: canchas, horarios, pagos, promociones y empleados sobre el mismo dominio de reservas.',
       points: [
@@ -134,7 +138,7 @@ const es = {
       caseKey: 'sportapp', gallery: 'sportapp',
     },
     {
-      year: '2026', title: 'Atención automatizada para una clínica', kind: 'Full-stack en AWS · cliente', role: 'Autor único',
+      id: 'clinic', year: '2026', title: 'Atención automatizada para una clínica', kind: 'Full-stack en AWS · cliente', role: 'Autor único',
       area: ['fullstack', 'cloud', 'ai'],
       desc: 'Atención a pacientes por Messenger e Instagram con IA, una aplicación web interna para el equipo y una memoria compartida de pacientes para los directores médicos, en cuatro repositorios.',
       points: [
@@ -147,7 +151,7 @@ const es = {
       caseKey: 'clinic',
     },
     {
-      year: '2026', title: 'Plataforma B2B de compras', kind: 'Arquitectura · proyecto propio', role: 'Autor',
+      id: 'b2b', year: '2026', title: 'Plataforma B2B de compras', kind: 'Arquitectura · proyecto propio', role: 'Autor',
       area: ['fullstack', 'cloud'],
       desc: 'Plataforma de compras entre empresas para clínicas: pedidos, ofertas de proveedores en dos monedas y aprobaciones según el monto, con núcleo serverless en AWS Lambda.',
       points: [
@@ -158,7 +162,7 @@ const es = {
       stack: ['TypeScript', 'AWS Lambda', 'AWS CDK', 'PostgreSQL', 'Drizzle', 'Zod', 'DynamoDB'],
     },
     {
-      year: '2026', title: 'Asistentes de IA para atención al cliente', kind: 'IA aplicada · cliente retail', role: 'Autor único',
+      id: 'assistants', year: '2026', title: 'Asistentes de IA para atención al cliente', kind: 'IA aplicada · cliente retail', role: 'Autor único',
       area: ['ai', 'cloud'],
       desc: 'Tres asistentes que atienden ventas, recepción y soporte por WhatsApp y web, gobernados como código, y la migración del asistente de ventas a Amazon Bedrock AgentCore.',
       points: [
@@ -286,6 +290,8 @@ const en: Dict = {
   ctaMail: 'Email me',
   mailHref: mail('Opportunity for Juan Diego'),
   profileLabel: 'At a glance',
+  sysH: 'How I usually build',
+  toolsLabel: 'Tools I work with',
   profile: [
     ['Current role', 'Application developer at a software consultancy (since 2024)'],
     ['Focus', 'Full-stack, serverless architecture on AWS and integrations'],
@@ -312,7 +318,7 @@ const en: Dict = {
   pointsLabel: 'Highlights',
   projects: [
     {
-      year: '2024 — 2026', title: 'Messaging integration for B2B sales', kind: 'Serverless back end · retail client', role: 'Lead developer',
+      id: 'messaging', year: '2024 — 2026', title: 'Messaging integration for B2B sales', kind: 'Serverless back end · retail client', role: 'Lead developer',
       area: ['cloud'],
       desc: 'The back end that connects a retail client’s business-sales channel (on Respond.io) to its internal systems. Every message, contact and conversation event comes in through API Gateway, fans out through SNS to independent SQS queues, is processed by a Lambda and lands in Aurora PostgreSQL.',
       points: [
@@ -325,7 +331,7 @@ const en: Dict = {
       caseKey: 'respondio-aws',
     },
     {
-      year: '2025 — 2026', title: 'Delivery forms and dashboard', kind: 'Web application · retail client', role: 'Lead developer (pair)',
+      id: 'dispatch', year: '2025 — 2026', title: 'Delivery forms and dashboard', kind: 'Web application · retail client', role: 'Lead developer (pair)',
       area: ['fullstack'],
       desc: 'Public forms for home delivery, in-store pickup and confirmation, opened through encrypted links generated by the messaging workflows, plus a dashboard where sales advisors manage requests and quotes per customer.',
       points: [
@@ -337,7 +343,7 @@ const en: Dict = {
       stack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'NextAuth', 'AWS Lambda', 'DynamoDB'],
     },
     {
-      year: '2026', title: 'SportApp · court bookings', kind: 'Product · back end and web panel', role: 'Back-end author',
+      id: 'sportapp', year: '2026', title: 'SportApp · court bookings', kind: 'Product · back end and web panel', role: 'Back-end author',
       area: ['fullstack'],
       desc: 'A platform to book sports courts from a phone and run them from a web panel: courts, schedules, payments, promotions and staff on one booking domain.',
       points: [
@@ -350,7 +356,7 @@ const en: Dict = {
       caseKey: 'sportapp', gallery: 'sportapp',
     },
     {
-      year: '2026', title: 'Automated patient service for a clinic', kind: 'Full-stack on AWS · client', role: 'Sole author',
+      id: 'clinic', year: '2026', title: 'Automated patient service for a clinic', kind: 'Full-stack on AWS · client', role: 'Sole author',
       area: ['fullstack', 'cloud', 'ai'],
       desc: 'AI-assisted patient service over Messenger and Instagram, an internal web app for staff and a shared patient memory for the medical directors, across four repositories.',
       points: [
@@ -363,7 +369,7 @@ const en: Dict = {
       caseKey: 'clinic',
     },
     {
-      year: '2026', title: 'B2B purchasing platform', kind: 'Architecture · own project', role: 'Author',
+      id: 'b2b', year: '2026', title: 'B2B purchasing platform', kind: 'Architecture · own project', role: 'Author',
       area: ['fullstack', 'cloud'],
       desc: 'A business-to-business purchasing platform for clinics: orders, supplier offers in two currencies and approvals by amount, with a serverless core on AWS Lambda.',
       points: [
@@ -374,7 +380,7 @@ const en: Dict = {
       stack: ['TypeScript', 'AWS Lambda', 'AWS CDK', 'PostgreSQL', 'Drizzle', 'Zod', 'DynamoDB'],
     },
     {
-      year: '2026', title: 'AI assistants for customer service', kind: 'Applied AI · retail client', role: 'Sole author',
+      id: 'assistants', year: '2026', title: 'AI assistants for customer service', kind: 'Applied AI · retail client', role: 'Sole author',
       area: ['ai', 'cloud'],
       desc: 'Three assistants for sales, reception and support over WhatsApp and web, governed as code, and the migration of the sales assistant to Amazon Bedrock AgentCore.',
       points: [

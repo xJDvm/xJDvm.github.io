@@ -399,6 +399,106 @@ main:focus { outline: none; }
 .lb-btn:hover { background: var(--fg); color: var(--bg); }
 .lb-prev { order: -1; }
 
+/* =====================================================================
+   Movimiento y elementos visuales
+   Todo es decorativo y se apaga con prefers-reduced-motion (regla global al final).
+   Lo que depende de JS (aparición al hacer scroll, recorridos en pantalla, contadores) solo se activa
+   cuando site.ts añade html.rv / .in-view: sin JS el contenido se ve completo y estático.
+   ===================================================================== */
+
+/* ---------- Hero: fondo de puntos, brillos de marca y entrada escalonada ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero-bg::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, color-mix(in srgb, var(--fg) 16%, transparent) 1px, transparent 1.6px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 75% 65% at 72% 28%, #000 10%, transparent 72%); mask-image: radial-gradient(ellipse 75% 65% at 72% 28%, #000 10%, transparent 72%); }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+.hero .g1 { width: 520px; height: 520px; top: -220px; right: -140px; background: var(--red); opacity: .16; animation: drift 24s ease-in-out infinite alternate; }
+.hero .g2 { width: 380px; height: 380px; top: 140px; right: 300px; background: var(--teal); opacity: .12; animation: drift2 28s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-120px, 90px) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(140px, -60px) scale(.9); } }
+.hero .status, .hero h1, .hero .lede, .hero .keywords, .hero .cta, .hero .profile, .hero .stats { animation: rise .8s var(--ease) both; animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.dot { position: relative; }
+.dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--teal); animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
+.hero .role { background: linear-gradient(90deg, var(--muted) 0 40%, var(--accent) 50%, var(--muted) 60% 100%) 100% 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s var(--ease) 1.2s infinite; }
+@keyframes sheen { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0 0; } }
+
+/* ---------- Recorrido animado (Chain.astro) ---------- */
+.chain { --dur: 3.6s; --tile: 24px; position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-top: 18px; max-width: 220px; }
+.chain-lg { --tile: 42px; max-width: none; margin-top: 14px; }
+.ch-track { position: absolute; left: calc(var(--tile) / 2); right: calc(var(--tile) / 2); top: calc(var(--tile) / 2 - 1px); height: 2px; background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px); }
+.ch-pulse { position: absolute; top: 50%; left: 0; width: 44px; height: 2px; margin-top: -1px; transform: translateX(-100%); background: linear-gradient(90deg, transparent, var(--red)); border-radius: 2px; opacity: 0; animation: ch-run var(--dur) cubic-bezier(.45, 0, .55, 1) infinite paused; }
+.ch-pulse::after { content: ""; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 25%, transparent); }
+@keyframes ch-run { 0% { left: 0; opacity: 0; } 6% { opacity: 1; } 72% { left: 100%; opacity: 1; } 80%, 100% { left: 100%; opacity: 0; } }
+.ch-node { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; min-width: 0; }
+.ch-ico { width: var(--tile); height: var(--tile); display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); overflow: hidden; animation: ch-hit var(--dur) ease-out infinite paused; animation-delay: calc(var(--dur) * .7 * var(--i) / (var(--n) - 1)); }
+.chain-lg .ch-ico { border-radius: 10px; }
+.ch-ico.k-aws { padding: 0; border: 0; }
+.ch-ico.k-aws svg { width: 100%; height: 100%; display: block; }
+.ch-ico.k-si, .tool-ico.k-si { background: #FFFFFF; }
+.ch-ico.k-si svg, .tool-ico.k-si svg { fill: var(--brand); }
+.ch-lbl { font: 500 .66rem/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+@keyframes ch-hit { 0% { transform: scale(1); box-shadow: 0 0 0 0 transparent; } 5% { transform: scale(1.14); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 30%, transparent); } 18%, 100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; } }
+.chain.in-view .ch-pulse, .chain.in-view .ch-ico { animation-play-state: running; }
+.sys { padding-bottom: 20px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+@media (max-width: 420px) { .chain-lg { --tile: 36px; } .ch-lbl { font-size: .6rem; } }
+
+/* ---------- Franja de herramientas (ToolBand.astro) ---------- */
+.tools { display: grid; gap: 12px; padding: 28px 0; border-top: 1px solid var(--line); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.tools-row { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.tools-row.rev { animation-direction: reverse; animation-duration: 70s; }
+.tools:hover .tools-row { animation-play-state: paused; }
+.tools-track { list-style: none; display: flex; gap: 10px; padding-right: 10px; }
+.tool { display: inline-flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .875rem; font-weight: 500; color: var(--sub); white-space: nowrap; transition: border-color .2s, color .2s, transform .2s var(--ease); }
+.tool:hover { border-color: var(--line-2); color: var(--fg); transform: translateY(-2px); }
+.tool-ico { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 999px; overflow: hidden; color: var(--fg); }
+.tool-ico.k-si { border: 1px solid var(--line); }
+.tool-ico.k-aws { border-radius: 7px; }
+.tool-ico.k-aws svg { width: 100%; height: 100%; display: block; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tools { -webkit-mask-image: none; mask-image: none; padding-inline: var(--gut); }
+  .tools-row { width: auto; justify-content: center; }
+  .tools-track { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+  .tools-track[aria-hidden] { display: none; }
+}
+
+/* ---------- Aparición al hacer scroll ---------- */
+.rv [data-rv] { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+.rv [data-rv].in { opacity: 1; transform: none; }
+
+/* ---------- Proyectos: barra de acento y número que se ilumina ---------- */
+.project { position: relative; }
+.project::before { content: ""; position: absolute; left: -20px; top: clamp(28px, 4vw, 44px); bottom: clamp(28px, 4vw, 44px); width: 2px; border-radius: 2px; background: var(--red); transform: scaleY(0); transform-origin: top; transition: transform .45s var(--ease); }
+.project:hover::before { transform: scaleY(1); }
+.p-year { transition: color .2s; }
+.project:hover .p-year { color: var(--accent); }
+.project:hover .tags li { border-color: var(--line-2); }
+.tags li { transition: border-color .2s, color .2s; }
+@media (max-width: 760px) { .project::before { display: none; } .p-chain { grid-column: 1 / -1; } }
+
+/* ---------- Experiencia: línea de tiempo que se llena al bajar ---------- */
+.jobs { position: relative; padding-left: 30px; }
+.jobs::before, .jobs::after { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--line-2); }
+.jobs::after { background: var(--red); transform-origin: top; transform: scaleY(1); }
+@supports (animation-timeline: view()) {
+  .jobs::after { transform: scaleY(0); animation: fill linear both; animation-timeline: view(); animation-range: entry 30% cover 65%; }
+}
+@keyframes fill { to { transform: scaleY(1); } }
+.job { position: relative; }
+.job::before { content: ""; position: absolute; left: -30px; top: 34px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-alt); border: 2px solid var(--red); z-index: 1; }
+.job:first-child::before { top: 6px; }
+.award { position: relative; overflow: hidden; }
+.award::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--red) 12%, transparent) 50%, transparent 60%) 200% 0 / 250% 100% no-repeat; animation: shine 5s var(--ease) 1s infinite; pointer-events: none; }
+@keyframes shine { 0% { background-position: 200% 0; } 35%, 100% { background-position: -50% 0; } }
+
+/* ---------- Contacto: cuadrícula que se desplaza y brillo ---------- */
+.contact { position: relative; isolation: isolate; overflow: hidden; }
+.contact-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.contact-bg::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--bg) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--bg) 9%, transparent) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse 60% 90% at 85% 50%, #000, transparent 75%); mask-image: radial-gradient(ellipse 60% 90% at 85% 50%, #000, transparent 75%); animation: pan 24s linear infinite; }
+.contact .g1 { width: 480px; height: 480px; right: -140px; top: -160px; background: var(--red); opacity: .28; animation: drift 22s ease-in-out infinite alternate; }
+@keyframes pan { to { background-position: 48px 48px; } }
+
 /* ---------- Páginas sueltas (raíz y 404) ---------- */
 .center { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 48px var(--gut); }
 .center h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 8px; }

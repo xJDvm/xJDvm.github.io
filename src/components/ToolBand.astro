@@ -1,0 +1,24 @@
+---
+/* Franja de herramientas con iconos reales en dos filas que se desplazan despacio en sentidos opuestos.
+   Una lista real para lectores de pantalla; la copia que cierra el bucle va con aria-hidden.
+   Se detiene al pasar el puntero; con reduced-motion queda como lista estática que se ajusta en varias líneas. */
+import { iconSvg, iconKind, CLOUD_ICONS, type CloudIconName } from '../lib/cloud-icons';
+import { toolRows } from '../lib/chains';
+
+interface Props { label: string; }
+const { label } = Astro.props;
+const chip = (ic: CloudIconName) => ({ ic, kind: iconKind(ic), svg: iconSvg(ic, iconKind(ic) === 'aws' ? 26 : 15), name: CLOUD_ICONS[ic].name });
+const rows = toolRows.map((r) => r.map(chip));
+---
+<section class="tools" aria-label={label}>
+  {rows.map((row, r) => (
+    <div class={`tools-row${r % 2 ? ' rev' : ''}`}>
+      <ul class="tools-track">
+        {row.map((c) => <li class="tool"><span class={`tool-ico k-${c.kind}`} set:html={c.svg} />{c.name}</li>)}
+      </ul>
+      <ul class="tools-track" aria-hidden="true">
+        {row.map((c) => <li class="tool"><span class={`tool-ico k-${c.kind}`} set:html={c.svg} />{c.name}</li>)}
+      </ul>
+    </div>
+  ))}
+</section>
