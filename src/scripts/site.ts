@@ -1,31 +1,9 @@
-/* Comportamiento compartido: barra de progreso, revelado, nav activa, tema, copiar email y carga diferida de efectos. */
+/* Comportamiento compartido: nav activa, filtro de proyectos, tema, copiar email y carga diferida de efectos. */
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s as any) as T | null;
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s as any)) as T[];
 
-/* Barra de progreso de lectura */
-const bar = $('#progress');
-let tick = false;
-function onScroll() {
-  if (tick || !bar) return;
-  tick = true;
-  requestAnimationFrame(() => {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
-    tick = false;
-  });
-}
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
 if ('IntersectionObserver' in window) {
-  const ro = new IntersectionObserver(
-    (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }),
-    { rootMargin: '0px 0px -8% 0px' },
-  );
-  $$('.reveal').forEach((e) => ro.observe(e));
-
-  const links = $$<HTMLAnchorElement>('.nav li a[data-sec]');
+  const links = $$<HTMLAnchorElement>('.nav-links a[data-sec]');
   const so = new IntersectionObserver(
     (es) => es.forEach((e) => {
       if (e.isIntersecting) links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.sec === e.target.id)));
@@ -33,8 +11,19 @@ if ('IntersectionObserver' in window) {
     { rootMargin: '-45% 0px -50% 0px' },
   );
   $$('main section[id]').forEach((s) => so.observe(s));
-} else {
-  $$('.reveal').forEach((e) => e.classList.add('in'));
+}
+
+/* Filtro de proyectos por área (mejora progresiva: sin JS se ven todos y no hay botones) */
+const filters = $('[data-filters]');
+if (filters) {
+  filters.hidden = false;
+  const btns = $$<HTMLButtonElement>('[data-filter]', filters);
+  const items = $$('.project');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.filter!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    items.forEach((it) => { it.hidden = k !== 'all' && !(it.dataset.area ?? '').split(' ').includes(k); });
+  }));
 }
 
 /* Alternar tema claro/oscuro (persistido con try/catch) */
@@ -74,7 +63,7 @@ $$<HTMLButtonElement>('[data-copy]').forEach((btn) => {
   });
 });
 
-/* Efectos interactivos (escena 3D, tilt, diagramas, visor de capturas): el módulo se descarga solo cuando
+/* Efectos interactivos (diagramas y visor de capturas): el módulo se descarga solo cuando
    el primer elemento [data-fx] se acerca a la pantalla, sin bloquear el render inicial. */
 const fxTargets = $$('[data-fx]');
 if (fxTargets.length) {
@@ -84,6 +73,8 @@ if (fxTargets.length) {
     loaded = true;
     import('./fx').then((m) => m.init()).catch(() => { /* sin efectos: el contenido estático sigue funcionando */ });
   };
+  /* Si el puntero o el foco llegan antes que el observador, se carga en ese momento. */
+  fxTargets.forEach((el) => { el.addEventListener('pointerenter', load, { once: true }); el.addEventListener('focus', load, { once: true }); });
   if ('IntersectionObserver' in window) {
     const fo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { fo.disconnect(); load(); } }, { rootMargin: '200px 0px' });
     fxTargets.forEach((el) => fo.observe(el));

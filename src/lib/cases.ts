@@ -13,14 +13,3 @@ export async function getAllCases(lang: Lang): Promise<Case[]> {
 export async function getCases(lang: Lang): Promise<Case[]> {
   return (await getAllCases(lang)).filter((c) => c.data.kind === 'case');
 }
-
-export async function getSide(lang: Lang) {
-  const all = await getCollection('side', (e) => e.data.lang === lang);
-  return all.sort((a, b) => a.data.order - b.data.order);
-}
-
-/** Clases de contexto de color para un bloque de caso. */
-export function blockClass(color: Case['data']['color']) {
-  const fill = color === 'wine' || color === 'red';
-  return `c-${color}${color === 'invert' ? ' invert' : ''}${color === 'teal' ? ' on-teal' : ''}${fill ? ' on-fill' : ''}`;
-}

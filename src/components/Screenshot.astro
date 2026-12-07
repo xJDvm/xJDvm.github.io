@@ -10,7 +10,7 @@ interface Props { src: ImageMetadata; alt: string; url: string; caption?: string
 const { src, alt, url, caption, sizes = '(max-width: 900px) 92vw, 560px', eager = false, group = '', lang } = Astro.props;
 const full = await getImage({ src, format: 'webp', width: Math.min(src.width, 2000), quality: 82 });
 ---
-<figure class="browser" data-tilt>
+<figure class="browser">
   <div class="browser-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="browser-url mono">{url}</span></div>
   <a class="zoom" href={full.src} data-lb={group} data-cap={caption ?? ''} data-fx>
     <Picture src={src} alt={alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200, 1600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} decoding="async" />

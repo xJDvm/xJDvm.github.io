@@ -46,23 +46,4 @@ const cases = defineCollection({
   }),
 });
 
-const side = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/side' }),
-  schema: z.object({
-    lang: z.enum(['es', 'en']),
-    order: z.number(),
-    title: z.string(),
-    kind: z.string(),
-    role: z.string(),
-    year: z.string(),
-    stack: z.array(z.string()),
-    link: z.string().url().optional(),
-    /** Galería de capturas reales (clave en src/lib/shots.ts). */
-    gallery: z.string().optional(),
-    /** Resumen llano para la tarjeta; el cuerpo y el stack quedan en «Detalle técnico». */
-    summary: z.string(),
-    tags: z.array(z.string()).max(3),
-  }),
-});
-
-export const collections = { cases, side };
+export const collections = { cases };

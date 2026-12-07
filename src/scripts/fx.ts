@@ -1,6 +1,6 @@
 /* Efectos interactivos, cargados bajo demanda desde site.ts.
    Todo es mejora progresiva: sin este módulo el contenido se ve y funciona igual (estático).
-   Con prefers-reduced-motion no hay giros, inclinaciones ni animaciones; los diagramas se resaltan sin transición. */
+   Con prefers-reduced-motion los diagramas se resaltan sin transición. */
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s as any)) as T[];
 
 let started = false;
@@ -9,74 +9,9 @@ export function init() {
   if (started) return;
   started = true;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.documentElement.classList.add('fx');
-  if (!reduced) scenes(finePointer);
-  if (!reduced && finePointer) tilt();
   diagrams(reduced);
   lightbox();
-}
-
-/* ---------- Escena 3D: gira con el puntero (o deriva suave sin puntero fino) y se pausa fuera de pantalla ---------- */
-function scenes(finePointer: boolean) {
-  $$('[data-scene]').forEach((scene) => {
-    const rig = scene.querySelector<HTMLElement>('.rig');
-    if (!rig) return;
-    /* En pantallas estrechas la escena es 2D (CSS): no se anima. */
-    const flat = matchMedia('(max-width: 767px)');
-    let tx = 0, ty = 0, x = 0, y = 0, visible = false, raf = 0, t0 = performance.now(), hover = false;
-    const frame = (now: number) => {
-      if (!visible || flat.matches) { raf = 0; return; }
-      if (!hover) {
-        const k = (now - t0) / 1000;
-        tx = Math.sin(k * 0.5) * 6;
-        ty = Math.cos(k * 0.4) * 4;
-      }
-      x += (tx - x) * 0.08;
-      y += (ty - y) * 0.08;
-      rig.style.setProperty('--ry', `${x.toFixed(2)}deg`);
-      rig.style.setProperty('--rx', `${y.toFixed(2)}deg`);
-      raf = requestAnimationFrame(frame);
-    };
-    new IntersectionObserver((es) => {
-      visible = es[0].isIntersecting;
-      if (visible && !raf) { t0 = performance.now(); raf = requestAnimationFrame(frame); }
-    }).observe(scene);
-    flat.addEventListener('change', () => { if (!flat.matches && visible && !raf) { t0 = performance.now(); raf = requestAnimationFrame(frame); } });
-    scene.classList.add('live');
-    if (!finePointer) return;
-    scene.addEventListener('pointermove', (e) => {
-      const r = scene.getBoundingClientRect();
-      hover = true;
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 34;
-      ty = -((e.clientY - r.top) / r.height - 0.5) * 22;
-    });
-    scene.addEventListener('pointerleave', () => { hover = false; t0 = performance.now(); });
-  });
-}
-
-/* ---------- Tarjetas con inclinación (tilt) según la posición del puntero ---------- */
-function tilt() {
-  $$('[data-tilt]').forEach((el) => {
-    let raf = 0;
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty('--tx', `${(py * -5).toFixed(2)}deg`);
-        el.style.setProperty('--ty', `${(px * 6).toFixed(2)}deg`);
-        el.classList.add('tilting');
-      });
-    });
-    el.addEventListener('pointerleave', () => {
-      cancelAnimationFrame(raf);
-      el.classList.remove('tilting');
-      el.style.removeProperty('--tx');
-      el.style.removeProperty('--ty');
-    });
-  });
 }
 
 /* ---------- Diagramas: resaltar el recorrido hasta un paso y botón «Recorrer» ---------- */
@@ -155,7 +90,7 @@ function lightbox() {
   const show = (i: number) => {
     idx = (i + group.length) % group.length;
     const a = group[idx];
-    const alt = a.querySelector('img')?.getAttribute('alt') ?? '';
+    const alt = a.dataset.alt ?? a.querySelector('img')?.getAttribute('alt') ?? '';
     img.src = a.href;
     img.alt = alt;
     cap.textContent = a.dataset.cap || alt;

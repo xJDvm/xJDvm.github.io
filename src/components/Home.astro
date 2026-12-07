@@ -1,257 +1,203 @@
 ---
-/* Home como resumen: hero con pruebas, 3 casos compactos, más casos en una fila, hábitos en una línea,
-   experiencia resumida, sobre mí y contacto. El detalle técnico vive en cada caso y en /decisiones/. */
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Icon from './Icon.astro';
-import Gallery from './Gallery.astro';
-import Scene3D from './Scene3D.astro';
-import { galleries } from '../lib/shots';
 import { dict, paths, EMAIL, GITHUB, LINKEDIN, type Lang } from '../i18n';
-import { getAllCases, getCases, getSide } from '../lib/cases';
+import { galleries } from '../lib/shots';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = dict[lang];
-const cases = await getCases(lang);
-const featured = cases.slice(0, 3);
-const others = [...cases.slice(3), ...(await getAllCases(lang)).filter((c) => c.data.kind === 'academic')];
-/* De los proyectos propios solo se muestran en la home los que tienen enlace verificable. */
-const linked = (await getSide(lang)).filter((m) => m.data.link);
-const proofHref = (to: string) => (to === 'experiencia' ? '#experiencia' : paths.case(lang, to));
-const accent = ['var(--wine)', 'var(--red)', 'var(--teal)'];
-const accentFg = ['#FFFFFF', '#FFFFFF', '#0B0B0F'];
 const alternates = { es: paths.home('es'), en: paths.home('en') };
+
+/* Galerías: un enlace visible («Ver capturas») y el resto como enlaces ocultos del mismo grupo para el visor. */
+const shotLinks = async (key?: string) => {
+  if (!key || !galleries[key]) return [];
+  return Promise.all(galleries[key].map(async (s) => ({
+    href: (await getImage({ src: s.src, format: 'webp', width: Math.min(s.src.width, 2000), quality: 82 })).src,
+    cap: s.caption[lang], alt: s.alt[lang],
+  })));
+};
+const projects = await Promise.all(t.projects.map(async (p) => ({ ...p, shots: await shotLinks(p.gallery) })));
+const more = await Promise.all(t.more.map(async (m) => ({ ...m, shots: await shotLinks(m.gallery) })));
+const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
 ---
 <Base lang={lang} alternates={alternates}>
-  <section class="hero" id="top" aria-labelledby="h-hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="status mono"><span class="dot" aria-hidden="true"></span>{t.status}</p>
-        <h1 id="h-hero">
-          <span class="h1-name">{t.heroName}</span>
-          {t.h1a} <span class="hl">{t.h1b}</span> {t.h1and} <span class="hl p">{t.h1c}</span>
-        </h1>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        <p class="status"><span class="dot" aria-hidden="true"></span>{t.status}</p>
+        <h1 id="hero-h">Juan Diego Valdés M.<span class="role">{t.role}</span></h1>
         <p class="lede">{t.lede}</p>
+        <p class="keywords">{t.keywords.map((k, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<span>{k}</span></>)}</p>
         <div class="cta">
-          <a class="btn hot" href={t.hireHref}>{t.ctaHire}</a>
-          <a class="btn alt" href={t.freelanceHref}>{t.ctaFreelance}</a>
-          <a class="btn ghost" href="#trabajo">{t.ctaWork} <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-primary" href="#proyectos">{t.ctaWork} <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href={t.mailHref}>{t.ctaMail}</a>
+          <a class="link-ext" href={GITHUB} rel="me noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="link-ext" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
-        <ul class="proofs" aria-label={t.proofsLabel}>
-          {t.proofs.map((p) => (
-            <li>
-              {p.to ? (
-                <a class="proof" href={proofHref(p.to)}>
-                  <span class="proof-k">{p.k}</span>
-                  <b>{p.v}</b>
-                  <span class="proof-d">{p.d}</span>
-                </a>
-              ) : (
-                <div class="proof">
-                  <span class="proof-k">{p.k}</span>
-                  <b>{p.v}</b>
-                  <span class="proof-d">{p.d}</span>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-        <p class="hero-meta">
-          {t.meta.map((m) => <span>{m}</span>)}
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </p>
       </div>
-      <Scene3D lang={lang} />
+      <aside class="profile" aria-labelledby="profile-h">
+        <p class="eyebrow" id="profile-h">{t.profileLabel}</p>
+        <dl>
+          {t.profile.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </aside>
     </div>
-  </section>
-
-  <section id="trabajo" class="work" aria-labelledby="h-trabajo">
-    <div class="wrap sec-head reveal">
-      <div><p class="num mono">{t.workNum}</p><h2 id="h-trabajo">{t.workH[0]}<br />{t.workH[1]}</h2></div>
-      <p>{t.workP}</p>
-    </div>
-    <ol class="wrap feat">
-      {featured.map((c, i) => {
-        const d = c.data;
-        const h = d.home ?? { summary: d.summary, problem: d.problem, result: d.result, decision: d.decision, sticker: d.sticker };
-        return (
-          <li class="feat-card reveal" style={`--ac:${accent[i]};--af:${accentFg[i]}`}>
-            <article aria-labelledby={`case-${d.key}`}>
-              <p class="feat-idx">{d.label} · {d.period}</p>
-              <h3 id={`case-${d.key}`}>{d.title}</h3>
-              <dl class="feat-dl">
-                <div><dt>{t.facts.problem}</dt><dd>{h.problem}</dd></div>
-                <div class="feat-key"><dt>{t.dec.labels.decision}</dt><dd>{h.decision ?? d.decision}</dd></div>
-              </dl>
-              <p class="feat-stat"><b>{h.sticker.value}</b><span>{h.sticker.label}</span></p>
-              <a class="btn feat-more" href={paths.case(lang, d.key)}>
-                {t.readCase}<span class="sr-only">: {d.title}</span> <span class="arr" aria-hidden="true">→</span>
-              </a>
-            </article>
-          </li>
-        );
-      })}
-    </ol>
-    <div class="wrap more reveal">
-      <h3 class="more-h">{t.moreH}</h3>
-      <ul class="more-list">
-        {others.map((c) => (
-          <li>
-            <a class="more-card" href={paths.case(lang, c.data.key)}>
-              <span class="more-k">{c.data.label} · {c.data.period}</span>
-              <b>{c.data.title}</b>
-              <span class="more-go">{t.readCase} <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-        ))}
-        {linked.map((m) => {
-          const key = m.id.split('/').pop()!;
-          const gal = m.data.gallery ? galleries[m.data.gallery] : undefined;
-          return (
-            <li class={gal ? 'more-wide' : ''}>
-              <div class="more-card">
-                <span class="more-k">{m.data.kind} · {m.data.year}</span>
-                <b>{m.data.title}</b>
-                <span class="more-sum">{m.data.summary}</span>
-                <a class="more-go" href={m.data.link} rel="noopener">{t.sideRepo} ↗<span class="sr-only">: {m.data.title}</span></a>
-                {gal && (
-                  <details class="more-shots">
-                    <summary>{t.moreShots} ({gal.length})</summary>
-                    <Gallery shots={gal} lang={lang} group={`side-${key}`} sizes="(max-width: 900px) 92vw, 640px" />
-                  </details>
-                )}
-              </div>
-            </li>
-          );
-        })}
+    <div class="wrap">
+      <ul class="stats">
+        {t.stats.map((s) => <li><b>{s.v}</b><span>{s.l}</span></li>)}
       </ul>
     </div>
   </section>
 
-  <section id="decisiones" class="decs" aria-labelledby="h-dec">
-    <div class="wrap sec-head reveal">
-      <div><p class="num mono">{t.decideNum}</p><h2 id="h-dec">{t.decideH[0]}<br />{t.decideH[1]}</h2></div>
-      <p>{t.decideP}</p>
-    </div>
-    <ol class="wrap habits">
-      {t.steps.map((s) => (
-        <li class="habit reveal" style={`--c:${s.c};--f:${s.f}`}>
-          <span class="habit-n" aria-hidden="true">{s.n}</span>
-          <div><h3>{s.h}</h3><p>{s.p}</p></div>
-        </li>
-      ))}
-    </ol>
-    <p class="wrap think-more reveal"><a class="btn" href={paths.decisions(lang)}>{t.think.more} <span class="arr" aria-hidden="true">→</span></a></p>
-  </section>
+  <section id="proyectos" class="sec" aria-labelledby="proj-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-num">{t.projNum} /</p>
+        <div>
+          <h2 id="proj-h">{t.projH}</h2>
+          <p class="sec-p">{t.projP}</p>
+        </div>
+        <div class="filters" role="group" aria-label={t.filterLabel} data-filters hidden>
+          {t.filters.map(([k, label], i) => <button type="button" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+        </div>
+      </header>
 
-  <section id="experiencia" class="exp" aria-labelledby="h-exp">
-    <div class="wrap sec-head reveal">
-      <div><p class="num mono">{t.expNum}</p><h2 id="h-exp">{t.expH.join(' ')}</h2></div>
-      <p>{t.expP}</p>
-    </div>
-    <div class="wrap exp-grid">
-      <ol class="timeline">
-        {t.jobs.map((j) => (
-          <li class="job reveal">
-            <header class="job-head">
-              <p class="job-when">{j.when}</p>
-              <h3>{j.title}</h3>
-              <p class="org">{j.org}</p>
-            </header>
-            {j.award && (
-              <div class="job-award">
-                <p class="mono">{j.award.label}</p>
-                <b>{j.award.what}</b>
-                <span>{j.award.detail}</span>
-              </div>
-            )}
-            <p class="job-intro">{j.intro}</p>
-            {j.items.length > 0 && (
-              <details class="job-more">
-                <summary>{t.contribH}</summary>
-                <ul class="contrib">
-                  {j.items.map((it) => (
-                    <li><b>{it.what}</b><span>{it.detail}</span><small class="mono">{it.stack}</small></li>
+      <ol class="projects">
+        {projects.map((p) => (
+          <li class="project" data-area={p.area.join(' ')}>
+            <div class="p-meta">
+              <p class="p-year">{p.year}</p>
+              <p class="p-kind">{p.kind}</p>
+              <p class="p-role">{p.role}</p>
+              <p class="p-areas">{p.area.map((a) => <span>{areaLabel[a]}</span>)}</p>
+            </div>
+            <div class="p-body">
+              <h3>{p.caseKey ? <a href={paths.case(lang, p.caseKey)}>{p.title}</a> : p.title}</h3>
+              <p class="p-desc">{p.desc}</p>
+              <ul class="p-points" aria-label={t.pointsLabel}>
+                {p.points.map((x) => <li>{x}</li>)}
+              </ul>
+              {p.figures && (
+                <dl class="p-figs">
+                  {p.figures.map((f) => <div><dt>{f.l}</dt><dd>{f.v}</dd></div>)}
+                </dl>
+              )}
+              <ul class="tags" aria-label="Stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+              {(p.caseKey || p.shots.length > 0 || p.link) && (
+                <p class="p-links">
+                  {p.caseKey && <a class="link-arrow" href={paths.case(lang, p.caseKey)}>{t.readCase} <span aria-hidden="true">→</span></a>}
+                  {p.shots.map((s, i) => (
+                    <a class={i === 0 ? 'link-arrow' : 'lb-hidden'} href={s.href} data-lb={`p-${p.gallery}`} data-cap={s.cap} data-alt={s.alt} data-fx tabindex={i === 0 ? undefined : -1} aria-hidden={i === 0 ? undefined : 'true'}>
+                      {i === 0 ? <>{t.viewShots} ({p.shots.length}) <span aria-hidden="true">⤢</span></> : null}
+                    </a>
                   ))}
-                </ul>
-              </details>
-            )}
+                  {p.link && <a class="link-arrow" href={p.link} target="_blank" rel="noopener">{t.repo} <span aria-hidden="true">↗</span></a>}
+                </p>
+              )}
+            </div>
           </li>
         ))}
       </ol>
-      <div class="exp-side">
-        <div class="card-box reveal">
-          <h3>{t.eduH}</h3>
-          <ul class="edu-mini">
-            {t.education.map((e) => (
-              <li>
-                <span class="edu-when">{e.when}</span>
-                <b>{e.what}</b>
-                <span>{e.where}{e.status && <> · <strong class="edu-status">{e.status}</strong></>}</span>
-              </li>
-            ))}
-          </ul>
-          <dl class="langs">{t.langs.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
-          <details class="job-more">
-            <summary>{t.academicH} ({t.academic.length})</summary>
-            <ul class="contrib">
-              {t.academic.map((it) => (
-                <li>
-                  <b>{it.what}</b><span>{it.detail}</span><small class="mono">{it.stack}</small>
-                  {it.key && <a href={paths.case(lang, it.key)}>{t.readThesis} →</a>}
-                  {it.link && <a href={it.link} rel="noopener">{t.sideRepo} ↗<span class="sr-only">: {it.what}</span></a>}
-                </li>
+
+      <h3 class="more-h">{t.moreH}</h3>
+      <ul class="more">
+        {more.map((m) => (
+          <li>
+            <span class="m-year">{m.year}</span>
+            <div class="m-main">
+              <h4>{m.caseKey ? <a href={paths.case(lang, m.caseKey)}>{m.title}</a> : m.title}</h4>
+              <p>{m.desc}</p>
+              <p class="m-stack">{m.stack}</p>
+            </div>
+            <span class="m-links">
+              {m.caseKey && <a class="link-arrow" href={paths.case(lang, m.caseKey)}>{t.readCase} <span aria-hidden="true">→</span></a>}
+              {m.link && <a class="link-arrow" href={m.link} target="_blank" rel="noopener">{t.repo} <span aria-hidden="true">↗</span></a>}
+              {m.shots.map((s, i) => (
+                <a class={i === 0 ? 'link-arrow' : 'lb-hidden'} href={s.href} data-lb={`m-${m.gallery}`} data-cap={s.cap} data-alt={s.alt} data-fx tabindex={i === 0 ? undefined : -1} aria-hidden={i === 0 ? undefined : 'true'}>
+                  {i === 0 ? <>{t.viewShots} <span aria-hidden="true">⤢</span></> : null}
+                </a>
               ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="experiencia" class="sec sec-alt" aria-labelledby="exp-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-num">{t.expNum} /</p>
+        <div><h2 id="exp-h">{t.expH}</h2></div>
+      </header>
+      <div class="exp-grid">
+        <ol class="jobs">
+          {t.jobs.map((j) => (
+            <li class="job">
+              <p class="job-when">{j.when}</p>
+              <div>
+                <h3>{j.title}</h3>
+                <p class="job-org">{j.org}</p>
+                <p class="job-sum">{j.summary}</p>
+                <ul class="p-points">{j.points.map((x) => <li>{x}</li>)}</ul>
+                {j.award && <p class="award"><b>{j.award.label}</b> {j.award.text}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="exp-side">
+          <div class="side-block">
+            <h3 class="eyebrow">{t.focusH}</h3>
+            <ol class="focus">
+              {t.focus.map(([h, p], i) => <li><span class="f-n" aria-hidden="true">0{i + 1}</span><div><b>{h}</b><p>{p}</p></div></li>)}
+            </ol>
+          </div>
+          <div class="side-block">
+            <h3 class="eyebrow">{t.eduH}</h3>
+            <ul class="edu">
+              {t.education.map((e) => <li><b>{e.what}</b><span>{e.where}</span><span class="edu-when">{e.when}{e.status && ` · ${e.status}`}</span></li>)}
             </ul>
-          </details>
-        </div>
-        <div class="card-box stack-box reveal">
-          <h3>{t.stackH}</h3>
-          <p class="stack-note">{t.stackNote}</p>
+          </div>
+          <div class="side-block">
+            <h3 class="eyebrow">{t.langsH}</h3>
+            <ul class="langs">{t.langs.map(([l, v]) => <li><b>{l}</b> <span>{v}</span></li>)}</ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="about invert" id="sobre" aria-labelledby="h-sobre">
-    <div class="wrap sec-head reveal">
-      <div><p class="num mono">{t.aboutNum}</p><h2 id="h-sobre">{t.aboutH[0]}<br />{t.aboutH[1]}</h2></div>
-    </div>
-    <div class="wrap about-grid">
-      <div class="reveal">
-        <p class="big">{t.aboutBig}</p>
-        {t.aboutP.map((p) => <p>{p}</p>)}
-      </div>
-      <div class="tools reveal">
-        <h3><Icon name="Network" size={20} /> {t.toolsH}</h3>
-        <p>{t.toolsP}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contacto" aria-labelledby="h-contacto">
-    <div class="wrap sec-head reveal">
-      <div><p class="num mono">{t.contactNum}</p><h2 id="h-contacto">{t.contactH}</h2></div>
-      <p><strong class="reply">{t.contactReply}</strong> {t.contactP}</p>
-    </div>
-    <div class="wrap reveal">
-      <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      <div class="paths">
-        {t.paths.map((p) => (
-          <div class="path">
-            <h3>{p.h}</h3>
-            <p>{p.p}</p>
-            <a class={`btn ${p.key === 'hire' ? 'hot' : ''}`} href={p.key === 'hire' ? t.hireHref : t.freelanceHref}>
-              {p.cta} <span class="arr" aria-hidden="true">→</span>
-            </a>
+  <section id="stack" class="sec" aria-labelledby="stack-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-num">{t.stackNum} /</p>
+        <div><h2 id="stack-h">{t.stackH}</h2><p class="sec-p">{t.stackP}</p></div>
+      </header>
+      <div class="stack-grid">
+        {t.stack.map(([g, items]) => (
+          <div class="stack-group">
+            <h3>{g}</h3>
+            <ul class="tags">{items.map((s) => <li>{s}</li>)}</ul>
           </div>
         ))}
       </div>
-      <div class="contact-row">
-        <button class="btn alt" type="button" data-copy={EMAIL} data-done={t.copied} hidden>{t.copy}</button>
-        <a class="btn alt" href={GITHUB} rel="me noopener">{t.github} <span class="arr" aria-hidden="true">↗</span></a>
-        <a class="btn alt" href={LINKEDIN} rel="me noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
-        {/* TODO(usuario): CV en PDF cuando esté actualizado. */}
+    </div>
+  </section>
+
+  <section id="contacto" class="sec contact" aria-labelledby="contact-h">
+    <div class="wrap contact-in">
+      <p class="sec-num">{t.contactNum} /</p>
+      <h2 id="contact-h">{t.contactH}</h2>
+      <p class="sec-p">{t.contactP}</p>
+      <div class="mail-row">
+        <a class="mail" href={t.mailHref}>{EMAIL}</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy={EMAIL} data-done={t.copied} hidden>{t.copy}</button>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href={t.mailHref}>{t.ctaMail}</a>
+        <a class="btn btn-ghost" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href={GITHUB} rel="me noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

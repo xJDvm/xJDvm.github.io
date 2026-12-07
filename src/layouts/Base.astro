@@ -22,12 +22,12 @@ const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Juan Diego Valdés M.',
-  jobTitle: lang === 'es' ? 'Ingeniero de software full-stack' : 'Full-stack software engineer',
+  jobTitle: t.role,
   url: new URL(home, site).href,
   email: `mailto:${EMAIL}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Valencia', addressCountry: 'VE' },
   knowsLanguage: ['es', 'en'],
-  knowsAbout: ['AWS Lambda', 'Amazon Bedrock AgentCore', 'Model Context Protocol', 'TypeScript', 'Python', 'PostgreSQL'],
+  knowsAbout: ['TypeScript', 'React', 'Next.js', 'NestJS', 'Python', 'PostgreSQL', 'AWS Lambda', 'Serverless architecture'],
   sameAs: [GITHUB, LINKEDIN],
 };
 ---
@@ -46,8 +46,8 @@ const person = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B0B0F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0C10" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
@@ -74,29 +74,31 @@ const person = {
   </head>
   <body data-lb-close={t.lbClose} data-lb-prev={t.lbPrev} data-lb-next={t.lbNext}>
     <a class="skip" href="#main">{t.skip}</a>
-    <div class="progress" id="progress" aria-hidden="true"></div>
 
     <header class="nav">
-      <div class="wrap">
-        <a class="logo" href={home} aria-label={t.homeAria}><i aria-hidden="true"></i><span>Juan Diego<span class="full"> Valdés</span></span></a>
-        <nav aria-label={t.navLabel}>
+      <div class="wrap nav-in">
+        <a class="logo" href={home}>
+          <span class="logo-mark" aria-hidden="true">JD</span>
+          <span class="logo-name">Juan Diego Valdés</span>
+        </a>
+        <nav class="nav-links" aria-label={t.navLabel}>
           <ul>
-            {t.nav.map(([id, n, label]) => (
-              <li><a href={`${home}#${id}`} data-sec={id}><span>{n}</span>{label}</a></li>
+            {t.nav.map(([id, label], i) => (
+              <li><a href={`${home}#${id}`} data-sec={id}><span class="num" aria-hidden="true">0{i + 1}</span>{label}</a></li>
             ))}
           </ul>
         </nav>
         <div class="nav-end">
           <nav class="lang" aria-label={t.langLabel}>
             {(['es', 'en'] as const).map((l) => l === lang
-              ? <span class="lang-on" lang={l} aria-current="page" aria-disabled="true" title={t.langCurrent}>{l.toUpperCase()}</span>
+              ? <span class="lang-on" lang={l} aria-current="page" title={t.langCurrent}>{l.toUpperCase()}</span>
               : <a href={alternates[l]} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
           </nav>
-          <button class="theme-toggle" type="button" id="theme-toggle" data-label-dark={t.themeToDark} data-label-light={t.themeToLight} aria-label={t.themeToDark} hidden>
+          <button class="icon-btn" type="button" id="theme-toggle" data-label-dark={t.themeToDark} data-label-light={t.themeToLight} aria-label={t.themeToDark} hidden>
             <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
             <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" /></svg>
           </button>
-          <a class="btn sm hot" href={`${home}#contacto`}>{t.navCta} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary btn-sm nav-cta" href={`${home}#contacto`}>{t.navCta}</a>
         </div>
       </div>
     </header>
@@ -105,11 +107,14 @@ const person = {
       <slot />
     </main>
 
-    <footer>
-      <div class="wrap mono">
-        <span>{t.footer[0]}</span>
-        <span>{t.footer[1]}</span>
-        <a href="#main">{t.top}</a>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span>{t.footer}</span>
+        <span class="foot-links">
+          <a href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
+          <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
+          <a href="#main">{t.top}</a>
+        </span>
       </div>
     </footer>
 

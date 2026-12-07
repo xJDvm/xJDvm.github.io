@@ -1,88 +1,96 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import CaseArt from './CaseArt.astro';
-import Metrics from './Metrics.astro';
-import DecisionCard from './DecisionCard.astro';
 import Flow from './Flow.astro';
 import Gallery from './Gallery.astro';
 import { flows } from '../lib/flows';
 import { galleries } from '../lib/shots';
 import { decisions } from '../i18n/decisions';
 import { dict, paths, EMAIL, type Lang } from '../i18n';
-import { getAllCases, blockClass, type Case } from '../lib/cases';
+import { getAllCases, type Case } from '../lib/cases';
 
 interface Props { lang: Lang; entry: Case; }
 const { lang, entry } = Astro.props;
 const t = dict[lang];
 const d = entry.data;
 const { Content } = await render(entry);
-const siblings = (await getAllCases(lang)).filter((c) => c.data.kind === d.kind);
-const idx = siblings.findIndex((c) => c.data.key === d.key);
-/* Sin vuelta: el primer caso no tiene «anterior» ni el último «siguiente». */
-const prev = idx > 0 ? siblings[idx - 1] : undefined;
-const next = idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
-const back = d.kind === 'case' ? `${paths.home(lang)}#trabajo` : `${paths.home(lang)}#experiencia`;
+
+/* Anterior y siguiente en el mismo orden que la portada: proyectos destacados y luego «Otros proyectos». */
+const order = [...t.projects.map((p) => p.caseKey), ...t.more.map((m) => m.caseKey)].filter(Boolean) as string[];
+const all = await getAllCases(lang);
+const byKey = new Map(all.map((c) => [c.data.key, c]));
+const seq = order.map((k) => byKey.get(k)).filter(Boolean) as Case[];
+const idx = seq.findIndex((c) => c.data.key === d.key);
+const prev = idx > 0 ? seq[idx - 1] : undefined;
+const next = idx >= 0 && idx < seq.length - 1 ? seq[idx + 1] : undefined;
+
 const alternates = { es: paths.case('es', d.key), en: paths.case('en', d.key) };
 const title = `${d.title} — Juan Diego Valdés M.`;
 const caseDecisions = decisions[lang].filter((x) => x.case === d.key);
 const arch = flows[lang][d.key]?.arch;
 const gallery = galleries[d.key];
+const L = t.dec.labels;
 ---
 <Base lang={lang} title={title} description={d.summary} alternates={alternates} ogType="article">
-  <article aria-labelledby="case-title">
-    <header class={`case-hero ${blockClass(d.color)}`}>
+  <article class="case" aria-labelledby="case-title">
+    <header class="case-head">
       <div class="wrap">
-        <div>
-          <p class="crumbs mono"><a href={back}>{t.caseBack}</a></p>
-          <p class="idx mono">{d.label} · {d.period}</p>
-          <h1 id="case-title">{d.title}</h1>
-          {d.subtitle && <p class="case-sub mono">{d.subtitle}</p>}
-          <p class="sum">{d.summary}</p>
-          <dl class="tldr" aria-label="TL;DR">
-            <div><dt class="mono">{t.facts.role}</dt><dd>{d.role}</dd></div>
-            <div><dt class="mono">{t.facts.result}</dt><dd>{d.result}</dd></div>
-          </dl>
-        </div>
-        <div class="vis">
-          <div class="shot"><CaseArt k={d.key} lang={lang} /></div>
-          <p class="metric"><b>{d.sticker.value}</b><span>{d.sticker.label}</span></p>
-        </div>
+        <p class="crumbs"><a href={`${paths.home(lang)}#proyectos`}>{t.caseBack}</a></p>
+        <p class="eyebrow">{d.label.replace(/^\d+\s*—\s*/, '')} · {d.period}</p>
+        <h1 id="case-title">{d.title}</h1>
+        {d.subtitle && <p class="case-sub">{d.subtitle}</p>}
+        <p class="lede">{d.summary}</p>
+        <dl class="case-facts">
+          <div><dt>{t.facts.role}</dt><dd>{d.role}</dd></div>
+          <div><dt>{t.facts.result}</dt><dd>{d.result}</dd></div>
+        </dl>
       </div>
     </header>
 
-    <div class="wrap prose-wrap">
-      {/* El resumen (problema, decisión, evidencia) va primero en el DOM: en móvil se lee antes que el cuerpo; en escritorio la rejilla lo coloca a la derecha. */}
-      <aside class="aside" aria-label={t.facts.stack}>
+    {d.footprint && d.footprint.length > 0 && (
+      <div class="wrap">
+        <figure class="footprint">
+          <figcaption class="eyebrow">{t.facts.footprint} <small>· {t.footprintNote}</small></figcaption>
+          <ul class="stats stats-sm">
+            {d.footprint.map((m) => <li><b>{m.value}</b><span>{m.label}</span></li>)}
+          </ul>
+        </figure>
+      </div>
+    )}
+
+    <div class="wrap case-body">
+      <aside class="case-aside" aria-label={t.facts.stack}>
         <dl class="facts">
           <div><dt>{t.facts.problem}</dt><dd>{d.problem}</dd></div>
           <div class="key"><dt>{t.facts.decision}</dt><dd>{d.decision}</dd></div>
-          {d.evidence && <div class="ev"><dt>{t.evidenceLabel}</dt><dd>{d.evidence}</dd></div>}
-          {d.change && <div class="chg"><dt>{t.whatChange}</dt><dd>{d.change}</dd></div>}
-          <div><dt>{t.facts.period}</dt><dd>{d.period}</dd></div>
+          {d.evidence && <div><dt>{t.facts.evidence}</dt><dd>{d.evidence}</dd></div>}
+          {d.change && <div><dt>{t.facts.change}</dt><dd>{d.change}</dd></div>}
+          <div><dt>{t.facts.stack}</dt><dd><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
         </dl>
-        <Metrics items={d.metrics} label={t.facts.metrics} />
-        <ul class="chips" aria-label={t.facts.stack}>{d.stack.map((s) => <li>{s}</li>)}</ul>
-        {d.footprint && d.footprint.length > 0 && (
-          <details class="foot">
-            <summary class="mono">{t.facts.footprint}</summary>
-            <Metrics items={d.footprint} label={t.facts.footprint} note={t.facts.footprintNote} variant="footprint" />
-          </details>
-        )}
       </aside>
-      <div class="prose-col">
-        {(arch || gallery) && (
-          <div class="case-visuals">
-            {arch && <Flow steps={arch} caption={t.flowArch} label={`${t.flowArch}: ${d.title}`} lang={lang} class="flow-arch" />}
-            {gallery && <Gallery shots={gallery} lang={lang} group={`case-${d.key}`} sizes="(max-width: 900px) 92vw, 720px" />}
-          </div>
-        )}
+      <div class="case-main">
+        {arch && <Flow steps={arch} caption={t.flowArch} label={`${t.flowArch}: ${d.title}`} lang={lang} />}
+        {gallery && <Gallery shots={gallery} lang={lang} group={`case-${d.key}`} sizes="(max-width: 900px) 92vw, 720px" />}
         {caseDecisions.length > 0 && (
-          <section class="case-decs" aria-labelledby="case-decs-h">
-            <h2 id="case-decs-h">{t.dec.caseH}</h2>
-            <p class="case-decs-p">{t.dec.caseP}</p>
-            {caseDecisions.map((x) => <DecisionCard d={x} lang={lang} link={false} />)}
-            <a class="case-decs-more" href={paths.decisions(lang)}>{t.think.more} →</a>
+          <section class="decs" aria-labelledby="decs-h">
+            <h2 id="decs-h">{t.dec.h}</h2>
+            {caseDecisions.map((x) => (
+              <details class="dec">
+                <summary>
+                  <span class="dec-where">{x.where}</span>
+                  <span class="dec-h">{x.h}</span>
+                  {x.figure && <span class="dec-fig">{x.figure.value} <small>{x.figure.kind === 'measured' ? t.dec.measured : t.dec.estimate}</small></span>}
+                </summary>
+                <dl>
+                  <div><dt>{L.problem}</dt><dd>{x.problem}</dd></div>
+                  {x.options && <div><dt>{L.options}</dt><dd>{x.options}</dd></div>}
+                  <div><dt>{L.decision}</dt><dd>{x.decision}</dd></div>
+                  <div><dt>{L.why}</dt><dd>{x.why}</dd></div>
+                  <div><dt>{L.tradeoff}</dt><dd>{x.tradeoff}</dd></div>
+                </dl>
+                {x.code && <figure class="code"><figcaption>{x.code.label}</figcaption><pre><code>{x.code.src}</code></pre></figure>}
+              </details>
+            ))}
           </section>
         )}
         <div class="prose">
@@ -91,10 +99,10 @@ const gallery = galleries[d.key];
       </div>
     </div>
 
-    <div class="wrap next">
-      {prev && <a class="btn alt" href={paths.case(lang, prev.data.key)}><span aria-hidden="true">←</span> {t.casePrev}: {prev.data.title}</a>}
-      <a class="btn hot" href={`mailto:${EMAIL}?subject=${encodeURIComponent(d.title)}`}>{t.caseCtaBtn}</a>
-      {next && <a class="btn" href={paths.case(lang, next.data.key)}>{t.caseNext}: {next.data.title} <span class="arr" aria-hidden="true">→</span></a>}
-    </div>
+    <nav class="wrap case-nav" aria-label={lang === 'es' ? 'Otros proyectos' : 'Other projects'}>
+      {prev ? <a class="case-link" href={paths.case(lang, prev.data.key)}><small>← {t.casePrev}</small><span>{prev.data.title}</span></a> : <span></span>}
+      <a class="btn btn-primary" href={`mailto:${EMAIL}?subject=${encodeURIComponent(d.title)}`}>{t.caseCta}</a>
+      {next ? <a class="case-link next" href={paths.case(lang, next.data.key)}><small>{t.caseNext} →</small><span>{next.data.title}</span></a> : <span></span>}
+    </nav>
   </article>
 </Base>
