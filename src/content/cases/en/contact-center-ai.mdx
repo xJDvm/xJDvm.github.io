@@ -6,7 +6,7 @@ title: "AI assistants for customer service"
 subtitle: "Bedrock AgentCore · Strands · n8n · Respond.io"
 short: Contact center agents
 label: 01 — Retail · Contact center
-period: Apr — Sep 2026
+period: Apr–Sep 2026
 summary: Sales, reception and support agents on Respond.io and n8n, governed as code, and the migration of the sales agent to Amazon Bedrock AgentCore with Strands, for a retail client in Latin America.
 problem: Three conversational agents lived as prompts, workflows and a knowledge base spread across two platforms, with two environments that had to stay aligned without disrupting customer service.
 decision: Treat the agents as code. There is one catalog per environment, read-only pulls, dry-run publishing until confirmed and a shared regression suite. In the migration, closed FAQs are answered deterministically from DynamoDB without calling the model.

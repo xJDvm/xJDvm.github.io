@@ -6,7 +6,7 @@ title: "An assistant for logging hours, with strict rules"
 subtitle: "MCP · AgentCore Gateway · Cedar policies"
 short: MCP with Cedar policies
 label: 03 — Internal tool
-period: Aug — Sep 2026
+period: Aug–Sep 2026
 summary: An agent that queries and logs hours in the consultancy’s internal time-tracking tool, in Spanish and from Google Chat, with Cedar policies limiting what it can touch.
 problem: Logging hours meant going into a legacy tool. Giving that API to an AI agent opened the door to accidental or repeated mutations.
 decision: Put AgentCore Gateway in front of the API with an active, default-deny Cedar policy that only allows 10 actions, none of which deletes, and every mutation needs confirmation and is idempotent (DynamoDB).

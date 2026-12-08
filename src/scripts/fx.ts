@@ -68,10 +68,10 @@ function lightbox() {
   dlg.innerHTML = `
     <figure class="lb-fig"><img class="lb-img" alt="" /><figcaption class="lb-cap"></figcaption></figure>
     <div class="lb-bar">
-      <button type="button" class="lb-btn lb-prev"><span aria-hidden="true">←</span><span class="sr-only"></span></button>
+      <button type="button" class="lb-btn lb-prev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="sr-only"></span></button>
       <span class="lb-count mono" aria-live="polite"></span>
-      <button type="button" class="lb-btn lb-next"><span aria-hidden="true">→</span><span class="sr-only"></span></button>
-      <button type="button" class="lb-btn lb-close"><span aria-hidden="true">✕</span><span class="sr-only"></span></button>
+      <button type="button" class="lb-btn lb-next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="sr-only"></span></button>
+      <button type="button" class="lb-btn lb-close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="sr-only"></span></button>
     </div>`;
   document.body.appendChild(dlg);
   const img = dlg.querySelector<HTMLImageElement>('.lb-img')!;

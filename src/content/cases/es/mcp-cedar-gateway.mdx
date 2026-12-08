@@ -6,7 +6,7 @@ title: "Asistente para registrar horas, con reglas estrictas"
 subtitle: "MCP · AgentCore Gateway · políticas Cedar"
 short: MCP con políticas Cedar
 label: 03 — Herramienta interna
-period: ago — sep 2026
+period: ago–sep 2026
 summary: Un agente que consulta y registra horas en la herramienta interna de seguimiento de tiempo de la consultora, en español y desde Google Chat, con políticas Cedar que limitan lo que puede tocar.
 problem: Registrar horas exigía entrar a una herramienta legada. Darle esa API a un agente de IA abría la puerta a mutaciones accidentales o repetidas.
 decision: Poner AgentCore Gateway delante de la API con una política Cedar activa y default-deny que solo permite 10 acciones, ninguna de borrado, y cada mutación pide confirmación y es idempotente (DynamoDB).

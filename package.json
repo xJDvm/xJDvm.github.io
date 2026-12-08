@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "scan": "node scripts/a11y-scan.mjs"
+    "scan": "node scripts/a11y-scan.mjs",
+    "brand": "node scripts/brand-assets.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "4.3.14",

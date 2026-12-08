@@ -6,7 +6,7 @@ title: "Integración de mensajería para ventas"
 subtitle: "API Gateway · SNS · SQS · Lambda · Aurora PostgreSQL"
 short: Mensajería en AWS
 label: 02 — Retail · Integraciones
-period: dic 2024 — jul 2026
+period: dic 2024 – jul 2026
 summary: El backend serverless que conecta la plataforma de mensajería Respond.io con los sistemas de un cliente retail. Cada evento de mensajes, contactos y conversaciones pasa por SNS y SQS, lo procesa una Lambda y termina en Aurora PostgreSQL.
 problem: El canal de ventas a empresas vive en Respond.io. Cada mensaje, contacto, asignación o conversación tenía que guardarse, analizarse y disparar procesos como avisos fuera de horario, detección de palabras clave, despachos y cotizaciones desde SAP, sin perder eventos y sin acoplar unos procesos con otros.
 decision: Fan-out por eventos. API Gateway, con lista de IPs permitidas y API key, publica en SNS. Filtros por tipo de evento reparten el tráfico a colas SQS independientes, cada una con su Lambda en Python 3.12, y todo persiste en Aurora PostgreSQL. Los nuevos servicios se montan en un stack consumidor que referencia la API y la base sin adueñarse de ellas.

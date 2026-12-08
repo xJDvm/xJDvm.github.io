@@ -6,7 +6,7 @@ title: "Atención automatizada para una clínica"
 subtitle: "Lambda · SQS FIFO · Aurora · Meta Graph API"
 short: Clínica
 label: 04 — Salud
-period: oct — nov 2026
+period: oct–nov 2026
 summary: Atención a pacientes por Messenger e Instagram con IA, una suite web interna y una memoria compartida de pacientes para los directores médicos.
 problem: Una clínica que atiende por redes sociales necesita responder rápido sin que la IA conteste lo que no le corresponde, sin duplicar respuestas cuando llegan ráfagas de mensajes y con traspaso a una persona cuando hace falta.
 decision: Diseño por eventos con garantías explícitas. El ingreso verifica la firma HMAC y solo responde 200 cuando SQS confirmó. Hay una cola FIFO por paciente, idempotencia en base de datos, un debounce de 4 s para ráfagas y una «puerta clínica» antes de que conteste la IA.

@@ -6,6 +6,7 @@ import { galleries } from '../lib/shots';
 import { chains, heroChain } from '../lib/chains';
 import Chain from './Chain.astro';
 import ToolBand from './ToolBand.astro';
+import Icon from './Icon.astro';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -26,18 +27,17 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
 ---
 <Base lang={lang} alternates={alternates}>
   <section class="hero" aria-labelledby="hero-h">
-    <div class="hero-bg" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i></div>
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-main">
         <p class="status" style="--d:0"><span class="dot" aria-hidden="true"></span>{t.status}</p>
         <h1 id="hero-h" style="--d:1">Juan Diego Valdés M.<span class="role">{t.role}</span></h1>
         <p class="lede" style="--d:2">{t.lede}</p>
-        <p class="keywords" style="--d:3">{t.keywords.map((k, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<span>{k}</span></>)}</p>
         <div class="cta" style="--d:4">
-          <a class="btn btn-primary" href="#proyectos">{t.ctaWork} <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-primary" href="#proyectos">{t.ctaWork} <Icon name="ArrowDown" size={16} /></a>
           <a class="btn btn-ghost" href={t.mailHref}>{t.ctaMail}</a>
-          <a class="link-ext" href={GITHUB} rel="me noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="link-ext" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="link-ext" href={GITHUB} rel="me noopener" target="_blank">GitHub <Icon name="ArrowUpRight" size={15} /></a>
+          <a class="link-ext" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn <Icon name="ArrowUpRight" size={15} /></a>
         </div>
       </div>
       <aside class="profile" aria-labelledby="profile-h" style="--d:3">
@@ -63,7 +63,6 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
   <section id="proyectos" class="sec" aria-labelledby="proj-h">
     <div class="wrap">
       <header class="sec-head" data-rv>
-        <p class="sec-num">{t.projNum} /</p>
         <div>
           <h2 id="proj-h">{t.projH}</h2>
           <p class="sec-p">{t.projP}</p>
@@ -97,13 +96,13 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
               <ul class="tags" aria-label="Stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
               {(p.caseKey || p.shots.length > 0 || p.link) && (
                 <p class="p-links">
-                  {p.caseKey && <a class="link-arrow" href={paths.case(lang, p.caseKey)}>{t.readCase} <span aria-hidden="true">→</span></a>}
+                  {p.caseKey && <a class="link-arrow" href={paths.case(lang, p.caseKey)}>{t.readCase} <Icon name="ArrowRight" size={15} /></a>}
                   {p.shots.map((s, i) => (
                     <a class={i === 0 ? 'link-arrow' : 'lb-hidden'} href={s.href} data-lb={`p-${p.gallery}`} data-cap={s.cap} data-alt={s.alt} data-fx tabindex={i === 0 ? undefined : -1} aria-hidden={i === 0 ? undefined : 'true'}>
-                      {i === 0 ? <>{t.viewShots} ({p.shots.length}) <span aria-hidden="true">⤢</span></> : null}
+                      {i === 0 ? <>{t.viewShots} ({p.shots.length}) <Icon name="Images" size={15} /></> : null}
                     </a>
                   ))}
-                  {p.link && <a class="link-arrow" href={p.link} target="_blank" rel="noopener">{t.repo} <span aria-hidden="true">↗</span></a>}
+                  {p.link && <a class="link-arrow" href={p.link} target="_blank" rel="noopener">{t.repo} <Icon name="ArrowUpRight" size={15} /></a>}
                 </p>
               )}
             </div>
@@ -122,11 +121,11 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
               <p class="m-stack">{m.stack}</p>
             </div>
             <span class="m-links">
-              {m.caseKey && <a class="link-arrow" href={paths.case(lang, m.caseKey)}>{t.readCase} <span aria-hidden="true">→</span></a>}
-              {m.link && <a class="link-arrow" href={m.link} target="_blank" rel="noopener">{t.repo} <span aria-hidden="true">↗</span></a>}
+              {m.caseKey && <a class="link-arrow" href={paths.case(lang, m.caseKey)}>{t.readCase} <Icon name="ArrowRight" size={15} /></a>}
+              {m.link && <a class="link-arrow" href={m.link} target="_blank" rel="noopener">{t.repo} <Icon name="ArrowUpRight" size={15} /></a>}
               {m.shots.map((s, i) => (
                 <a class={i === 0 ? 'link-arrow' : 'lb-hidden'} href={s.href} data-lb={`m-${m.gallery}`} data-cap={s.cap} data-alt={s.alt} data-fx tabindex={i === 0 ? undefined : -1} aria-hidden={i === 0 ? undefined : 'true'}>
-                  {i === 0 ? <>{t.viewShots} <span aria-hidden="true">⤢</span></> : null}
+                  {i === 0 ? <>{t.viewShots} <Icon name="Images" size={15} /></> : null}
                 </a>
               ))}
             </span>
@@ -139,7 +138,6 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
   <section id="experiencia" class="sec sec-alt" aria-labelledby="exp-h">
     <div class="wrap">
       <header class="sec-head" data-rv>
-        <p class="sec-num">{t.expNum} /</p>
         <div><h2 id="exp-h">{t.expH}</h2></div>
       </header>
       <div class="exp-grid">
@@ -182,7 +180,6 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
   <section id="stack" class="sec" aria-labelledby="stack-h">
     <div class="wrap">
       <header class="sec-head" data-rv>
-        <p class="sec-num">{t.stackNum} /</p>
         <div><h2 id="stack-h">{t.stackH}</h2><p class="sec-p">{t.stackP}</p></div>
       </header>
       <div class="stack-grid">
@@ -197,9 +194,8 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
   </section>
 
   <section id="contacto" class="sec contact" aria-labelledby="contact-h">
-    <div class="contact-bg" aria-hidden="true"><i class="glow g1"></i></div>
+    <div class="contact-bg" aria-hidden="true"></div>
     <div class="wrap contact-in" data-rv>
-      <p class="sec-num">{t.contactNum} /</p>
       <h2 id="contact-h">{t.contactH}</h2>
       <p class="sec-p">{t.contactP}</p>
       <div class="mail-row">
@@ -208,8 +204,8 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
       </div>
       <div class="cta">
         <a class="btn btn-primary" href={t.mailHref}>{t.ctaMail}</a>
-        <a class="btn btn-ghost" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href={GITHUB} rel="me noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn <Icon name="ArrowUpRight" size={15} /></a>
+        <a class="btn btn-ghost" href={GITHUB} rel="me noopener" target="_blank">GitHub <Icon name="ArrowUpRight" size={15} /></a>
       </div>
     </div>
   </section>

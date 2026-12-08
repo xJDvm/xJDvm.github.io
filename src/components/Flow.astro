@@ -16,8 +16,8 @@ const desc = steps.map((s, i) => `${i + 1}. ${s.label}${s.sub ? ` (${s.sub})` : 
 ---
 <figure class={`flow ${cls}`} data-flow data-fx aria-labelledby={`${uid}-cap`}>
   <figcaption class="flow-head">
-    <span class="flow-cap mono" id={`${uid}-cap`}>{caption}</span>
-    <button class="flow-play mono" type="button" data-flow-play hidden
+    <span class="flow-cap" id={`${uid}-cap`}>{caption}</span>
+    <button class="flow-play" type="button" data-flow-play hidden
       data-step={t.flowStep} data-of={t.flowOf}>
       <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
       {t.flowPlay}

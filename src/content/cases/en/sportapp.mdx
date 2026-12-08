@@ -6,7 +6,7 @@ title: "SportApp · court bookings"
 subtitle: "TypeScript · Express 5 · PostgreSQL · hexagonal architecture"
 short: SportApp
 label: 05 — Sports bookings
-period: May — Jun 2026
+period: May–Jun 2026
 summary: Backend for a platform where customers book sports courts from their phone and venues manage them from a web panel.
 problem: Two audiences with opposite needs share the same booking domain. Customers book from mobile, while venues manage courts, schedules, payments, promotions and staff.
 decision: Modular hexagonal architecture with a Result type (ok/err) and a DomainError hierarchy, and two separate identity domains, one for mobile customers and one for panel users and roles.

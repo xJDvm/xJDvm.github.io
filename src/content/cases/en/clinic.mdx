@@ -6,7 +6,7 @@ title: "Automated patient messaging for a clinic"
 subtitle: "Lambda · SQS FIFO · Aurora · Meta Graph API"
 short: Clinic
 label: 04 — Healthcare
-period: Oct — Nov 2026
+period: Oct–Nov 2026
 summary: AI-assisted patient messaging over Messenger and Instagram, an internal web suite, and a shared patient memory for the medical directors.
 problem: A clinic that serves patients over social media needs to reply fast without the AI answering what isn’t its place, without duplicate replies when messages arrive in bursts, and with handoff to a person when needed.
 decision: Event-driven design with explicit guarantees. Intake verifies the HMAC signature and only returns 200 once SQS has confirmed. There is one FIFO queue per patient, idempotency in the database, a 4 s debounce for bursts and a “clinical gate” before the AI replies.

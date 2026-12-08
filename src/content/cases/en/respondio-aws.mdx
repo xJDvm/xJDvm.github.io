@@ -6,7 +6,7 @@ title: "Messaging integration for sales"
 subtitle: "API Gateway · SNS · SQS · Lambda · Aurora PostgreSQL"
 short: Messaging on AWS
 label: 02 — Retail · Integrations
-period: Dec 2024 — Jul 2026
+period: Dec 2024 – Jul 2026
 summary: The serverless backend that connects the Respond.io messaging platform to a retail client’s systems. Every message, contact and conversation event goes through SNS and SQS, gets processed by a Lambda and ends up in Aurora PostgreSQL.
 problem: The B2B sales channel runs on Respond.io. Every message, contact, assignment and conversation had to be stored, analyzed and trigger processes such as after-hours alerts, keyword detection, deliveries and SAP quotes, without losing events and without coupling one process to another.
 decision: Event fan-out. API Gateway, with an IP allowlist and an API key, publishes to SNS. Event-type filters route traffic to independent SQS queues, each with its own Python 3.12 Lambda, and everything persists in Aurora PostgreSQL. New services live in a consumer stack that references the API and database without owning them.

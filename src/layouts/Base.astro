@@ -15,7 +15,7 @@ const pageTitle = title ?? t.metaTitle;
 const desc = description ?? t.metaDesc;
 const site = Astro.site ?? new URL('https://xjdvm.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
-const og = new URL('/og.png', site).href;
+const og = new URL(lang === 'en' ? '/og-en.png' : '/og.png', site).href;
 const home = paths.home(lang);
 /* Datos estructurados (schema.org Person) para buscadores. Solo datos ya publicados en el sitio. */
 const person = {
@@ -83,8 +83,8 @@ const person = {
         </a>
         <nav class="nav-links" aria-label={t.navLabel}>
           <ul>
-            {t.nav.map(([id, label], i) => (
-              <li><a href={`${home}#${id}`} data-sec={id}><span class="num" aria-hidden="true">0{i + 1}</span>{label}</a></li>
+            {t.nav.map(([id, label]) => (
+              <li><a href={`${home}#${id}`} data-sec={id}>{label}</a></li>
             ))}
           </ul>
         </nav>
@@ -109,7 +109,7 @@ const person = {
 
     <footer class="foot">
       <div class="wrap foot-in">
-        <span>{t.footer}</span>
+        <span>{t.footer} <span class="foot-sep" aria-hidden="true">/</span> {t.builtWith} <a class="foot-src" href="https://github.com/xJDvm/xJDvm.github.io" rel="noopener" target="_blank">{t.source}</a></span>
         <span class="foot-links">
           <a href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
           <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>

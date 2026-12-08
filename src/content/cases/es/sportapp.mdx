@@ -6,7 +6,7 @@ title: "SportApp · reservas de canchas"
 subtitle: "TypeScript · Express 5 · PostgreSQL · arquitectura hexagonal"
 short: SportApp
 label: 05 — Reservas deportivas
-period: may — jun 2026
+period: may–jun 2026
 summary: Backend de una plataforma para reservar canchas deportivas desde el móvil y administrarlas desde un panel web.
 problem: Dos públicos con necesidades opuestas sobre el mismo dominio de reservas. Los clientes reservan desde el móvil y los complejos administran canchas, horarios, pagos, promociones y empleados.
 decision: Arquitectura hexagonal por módulos con un tipo Result (ok/err) y una jerarquía DomainError, y dos dominios de identidad separados, uno para clientes móviles y otro para usuarios y roles del panel.

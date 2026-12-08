@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Flow from './Flow.astro';
 import Gallery from './Gallery.astro';
+import Icon from './Icon.astro';
 import { flows } from '../lib/flows';
 import { galleries } from '../lib/shots';
 import { decisions } from '../i18n/decisions';
@@ -25,7 +26,7 @@ const prev = idx > 0 ? seq[idx - 1] : undefined;
 const next = idx >= 0 && idx < seq.length - 1 ? seq[idx + 1] : undefined;
 
 const alternates = { es: paths.case('es', d.key), en: paths.case('en', d.key) };
-const title = `${d.title} — Juan Diego Valdés M.`;
+const title = `${d.title} | Juan Diego Valdés M.`;
 const caseDecisions = decisions[lang].filter((x) => x.case === d.key);
 const arch = flows[lang][d.key]?.arch;
 const gallery = galleries[d.key];
@@ -35,7 +36,7 @@ const L = t.dec.labels;
   <article class="case" aria-labelledby="case-title">
     <header class="case-head">
       <div class="wrap">
-        <p class="crumbs"><a href={`${paths.home(lang)}#proyectos`}>{t.caseBack}</a></p>
+        <p class="crumbs"><a href={`${paths.home(lang)}#proyectos`}><Icon name="ArrowLeft" size={15} />{t.caseBack}</a></p>
         <p class="eyebrow">{d.label.replace(/^\d+\s*—\s*/, '')} · {d.period}</p>
         <h1 id="case-title">{d.title}</h1>
         {d.subtitle && <p class="case-sub">{d.subtitle}</p>}
@@ -100,9 +101,9 @@ const L = t.dec.labels;
     </div>
 
     <nav class="wrap case-nav" aria-label={lang === 'es' ? 'Otros proyectos' : 'Other projects'}>
-      {prev ? <a class="case-link" href={paths.case(lang, prev.data.key)}><small>← {t.casePrev}</small><span>{prev.data.title}</span></a> : <span></span>}
+      {prev ? <a class="case-link" href={paths.case(lang, prev.data.key)}><small><Icon name="ArrowLeft" size={13} />{t.casePrev}</small><span>{prev.data.title}</span></a> : <span></span>}
       <a class="btn btn-primary" href={`mailto:${EMAIL}?subject=${encodeURIComponent(d.title)}`}>{t.caseCta}</a>
-      {next ? <a class="case-link next" href={paths.case(lang, next.data.key)}><small>{t.caseNext} →</small><span>{next.data.title}</span></a> : <span></span>}
+      {next ? <a class="case-link next" href={paths.case(lang, next.data.key)}><small>{t.caseNext}<Icon name="ArrowRight" size={13} /></small><span>{next.data.title}</span></a> : <span></span>}
     </nav>
   </article>
 </Base>
