@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { dict, paths, EMAIL, GITHUB, LINKEDIN, type Lang } from '../i18n';
 import { galleries } from '../lib/shots';
-import { chains, heroChain } from '../lib/chains';
+import { chains, heroChains } from '../lib/chains';
 import Chain from './Chain.astro';
 import ToolBand from './ToolBand.astro';
 import Icon from './Icon.astro';
@@ -41,9 +41,20 @@ const areaLabel = Object.fromEntries(t.filters) as Record<string, string>;
         </div>
       </div>
       <aside class="profile" aria-labelledby="profile-h" style="--d:3">
-        <div class="sys">
-          <p class="eyebrow">{t.sysH}</p>
-          <Chain icons={heroChain} labels />
+        <div class="sys" data-rot>
+          <p class="eyebrow" id="sys-h">{t.sysH}</p>
+          <ul class="sr-only" aria-labelledby="sys-h">{t.sysItems.map((it) => <li>{it}</li>)}</ul>
+          <div class="sys-stage" aria-hidden="true">
+            {heroChains.map((c, i) => (
+              <div class={`sys-slide${i === 0 ? ' is-on' : ''}`}>
+                <Chain icons={c} labels />
+                <p class="sys-cap">{t.sysItems[i]}</p>
+              </div>
+            ))}
+          </div>
+          <div class="sys-dots" aria-hidden="true">
+            {heroChains.map((_, i) => <button type="button" tabindex="-1" class={i === 0 ? 'is-on' : ''} data-i={i}></button>)}
+          </div>
         </div>
         <p class="eyebrow" id="profile-h">{t.profileLabel}</p>
         <dl>

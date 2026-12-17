@@ -10,15 +10,12 @@ period: Dec 2024 – Jul 2026
 summary: The serverless backend that connects the Respond.io messaging platform to a retail client’s systems. Every message, contact and conversation event goes through SNS and SQS, gets processed by a Lambda and ends up in Aurora PostgreSQL.
 problem: The B2B sales channel runs on Respond.io. Every message, contact, assignment and conversation had to be stored, analyzed and trigger processes such as after-hours alerts, keyword detection, deliveries and SAP quotes, without losing events and without coupling one process to another.
 decision: Event fan-out. API Gateway, with an IP allowlist and an API key, publishes to SNS. Event-type filters route traffic to independent SQS queues, each with its own Python 3.12 Lambda, and everything persists in Aurora PostgreSQL. New services live in a consumer stack that references the API and database without owning them.
-role: Lead backend developer. I made 571 of the repository’s 953 commits (60%) and am the main author of the infrastructure template (SAM), though not the only one. I also made 56 of the 123 commits of the contact center backend, which uses the same pattern.
+role: Lead backend developer. I'm the main author of the infrastructure template (SAM), though not the only one. I also worked on the contact center backend, which uses the same pattern.
 result: Each conversation event triggers its own process (out-of-hours notices, keywords, SAP quotes, deliveries, analysis) in isolation, so if one fails or falls behind the rest keep going. The whole platform deploys per environment with SAM; the resource inventory is under “Technical footprint”.
 tag: AWS
 stack: [Python 3.12, AWS SAM, API Gateway, SNS, SQS, Lambda, Aurora PostgreSQL, EventBridge, S3, SES, Secrets Manager, SSM, CloudWatch, OpenSearch]
-sticker: { value: '19', label: 'SQS queues filtered by event type' }
+sticker: { value: 'SNS → SQS', label: 'fan-out filtered by event type' }
 footprint:
-  - { value: '571 of 953', label: 'repository commits (60%)' }
-  - { value: '25', label: 'Lambda functions (Python 3.12)' }
-  - { value: '19', label: 'SQS queues' }
   - { value: '3 · 16', label: 'SNS topics · filtered subscriptions' }
   - { value: '20', label: 'Aurora tables referenced in code' }
   - { value: '1', label: 'REST API Gateway with API key' }
@@ -58,6 +55,6 @@ I was the repository’s top contributor for a year and a half, within a team. A
 
 ## The same pattern in the contact center
 
-The same client’s contact center backend follows the same architecture: 16 Lambdas and 12 queues, with SNS filters by event type. There I added audio transcription with AWS Transcribe, a satisfaction survey and email alerts for pending messages. I also set up Respond.io’s MCP server on ECS. That server is Respond.io’s open-source project: I configured and integrated it, I didn’t write it.
+The same client’s contact center backend follows the same architecture, with SNS filters by event type. There I added audio transcription with AWS Transcribe, a satisfaction survey and email alerts for pending messages. I also set up Respond.io’s MCP server on ECS. That server is Respond.io’s open-source project: I configured and integrated it, I didn’t write it.
 
 > Code, schemas and identifiers belong to the client. Here I describe the pattern, without data.

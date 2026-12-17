@@ -27,6 +27,25 @@ if ('IntersectionObserver' in window && !reduced) {
   const co = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)));
   $$('[data-chain]').forEach((el) => co.observe(el));
 
+  /* Arquitecturas del hero: rota entre proyectos reales cada dos pasadas del pulso; se pausa al pasar el ratón
+     o fuera de pantalla, y los puntos permiten elegir una. Con reduced-motion se queda en la primera. */
+  $$('[data-rot]').forEach((box) => {
+    const slides = $$('.sys-slide', box);
+    const dots = $$<HTMLButtonElement>('.sys-dots button', box);
+    let cur = 0, hover = false, seen = false;
+    const show = (n: number) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-on', i === cur));
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === cur));
+      slides[cur].querySelectorAll('.ch-pulse, .ch-ico').forEach((el) => el.getAnimations().forEach((a) => { a.currentTime = 0; }));
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    box.addEventListener('pointerenter', () => { hover = true; });
+    box.addEventListener('pointerleave', () => { hover = false; });
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(box);
+    setInterval(() => { if (seen && !hover && !document.hidden) show(cur + 1); }, 7200);
+  });
+
   /* Contadores: anima la parte numérica inicial («60 %», «4 años», «25»); el texto final ya está en el HTML. */
   const no = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;

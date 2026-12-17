@@ -10,15 +10,12 @@ period: dic 2024 – jul 2026
 summary: El backend serverless que conecta la plataforma de mensajería Respond.io con los sistemas de un cliente retail. Cada evento de mensajes, contactos y conversaciones pasa por SNS y SQS, lo procesa una Lambda y termina en Aurora PostgreSQL.
 problem: El canal de ventas a empresas vive en Respond.io. Cada mensaje, contacto, asignación o conversación tenía que guardarse, analizarse y disparar procesos como avisos fuera de horario, detección de palabras clave, despachos y cotizaciones desde SAP, sin perder eventos y sin acoplar unos procesos con otros.
 decision: Fan-out por eventos. API Gateway, con lista de IPs permitidas y API key, publica en SNS. Filtros por tipo de evento reparten el tráfico a colas SQS independientes, cada una con su Lambda en Python 3.12, y todo persiste en Aurora PostgreSQL. Los nuevos servicios se montan en un stack consumidor que referencia la API y la base sin adueñarse de ellas.
-role: Desarrollador principal del backend. Hice 571 de los 953 commits del repositorio (60 %) y soy el principal autor de la plantilla de infraestructura (SAM), aunque no el único. También hice 56 de los 123 commits del backend del contact center, que usa el mismo patrón.
+role: Desarrollador principal del backend. Soy el principal autor de la plantilla de infraestructura (SAM), aunque no el único. También trabajé en el backend del contact center, que usa el mismo patrón.
 result: Cada evento de la conversación dispara su propio proceso (avisos fuera de horario, palabras clave, cotizaciones desde SAP, despachos, análisis) de forma aislada, así que si uno falla o se atrasa los demás siguen. Toda la plataforma se despliega por ambiente con SAM; el inventario de recursos está en «Huella técnica».
 tag: AWS
 stack: [Python 3.12, AWS SAM, API Gateway, SNS, SQS, Lambda, Aurora PostgreSQL, EventBridge, S3, SES, Secrets Manager, SSM, CloudWatch, OpenSearch]
-sticker: { value: '19', label: 'colas SQS filtradas por tipo de evento' }
+sticker: { value: 'SNS → SQS', label: 'fan-out filtrado por tipo de evento' }
 footprint:
-  - { value: '571 de 953', label: 'commits del repositorio (60 %)' }
-  - { value: '25', label: 'funciones Lambda (Python 3.12)' }
-  - { value: '19', label: 'colas SQS' }
   - { value: '3 · 16', label: 'tópicos SNS · suscripciones filtradas' }
   - { value: '20', label: 'tablas de Aurora referenciadas en el código' }
   - { value: '1', label: 'API Gateway REST con API key' }
@@ -58,6 +55,6 @@ Fui el mayor contribuyente del repositorio durante año y medio, dentro de un eq
 
 ## El mismo patrón en el contact center
 
-El backend del contact center del mismo cliente sigue la misma arquitectura: 16 Lambdas y 12 colas, con filtros de SNS por tipo de evento. Ahí añadí la transcripción de audios con AWS Transcribe, una encuesta de satisfacción y avisos por email de mensajes pendientes. También monté en ECS el servidor MCP de Respond.io, que es *open source* de Respond.io: lo configuré e integré, no lo escribí.
+El backend del contact center del mismo cliente sigue la misma arquitectura, con filtros de SNS por tipo de evento. Ahí añadí la transcripción de audios con AWS Transcribe, una encuesta de satisfacción y avisos por email de mensajes pendientes. También monté en ECS el servidor MCP de Respond.io, que es *open source* de Respond.io: lo configuré e integré, no lo escribí.
 
 > Código, esquemas e identificadores son del cliente. Aquí describo el patrón, sin datos.

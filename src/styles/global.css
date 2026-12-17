@@ -433,6 +433,13 @@ main:focus { outline: none; }
 @keyframes ch-hit { 0% { transform: scale(1); box-shadow: 0 0 0 0 transparent; } 5% { transform: scale(1.14); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 30%, transparent); } 18%, 100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; } }
 .chain.in-view .ch-pulse, .chain.in-view .ch-ico { animation-play-state: running; }
 .sys { padding-bottom: 20px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.sys-stage { display: grid; }
+.sys-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .45s ease, transform .45s cubic-bezier(.2, .7, .2, 1), visibility 0s .45s; }
+.sys-slide.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.sys-cap { margin-top: 12px; font: 500 .78rem/1.4 var(--sans); color: var(--muted); }
+.sys-dots { display: flex; gap: 6px; margin-top: 10px; }
+.sys-dots button { width: 16px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: var(--line-2); cursor: pointer; transition: background-color .3s, width .3s; }
+.sys-dots button.is-on { width: 26px; background: var(--red); }
 @media (max-width: 420px) { .chain-lg { --tile: 36px; } .ch-lbl { font-size: .6rem; } }
 
 /* ---------- Franja de herramientas (ToolBand.astro) ---------- */

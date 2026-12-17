@@ -13,11 +13,18 @@ export const chains: Record<string, CloudIconName[]> = {
   assistants: ['whatsapp', 'sqs', 'lambda', 'agentcore', 'claude'],
 };
 
-/* Arquitectura típica que muestra el hero (de la interfaz a los datos). */
-export const heroChain: CloudIconName[] = ['nextjs', 'apigw', 'lambda', 'sqs', 'aurora'];
+/* Arquitecturas reales que rota el hero, una por proyecto en producción (mismo orden que sysItems en src/i18n).
+   Muestran que la pieza se elige según el caso, no una sola receta. */
+export const heroChains: CloudIconName[][] = [
+  ['apigw', 'sns', 'sqs', 'lambda', 'aurora'],
+  ['amplify', 'apigw', 'lambda', 'aurora', 'bedrock'],
+  ['nextjs', 'lambda', 'dynamodb'],
+  ['react', 'workers', 'd1', 'r2'],
+  ['expo', 'express', 'postgresql'],
+];
 
 /* Franja de herramientas de la portada: dos filas que se desplazan en sentidos opuestos. */
 export const toolRows: CloudIconName[][] = [
   ['react', 'nextjs', 'typescript', 'node', 'nestjs', 'express', 'python', 'fastapi', 'postgresql', 'expo', 'n8n', 'claude'],
-  ['lambda', 'apigw', 'sqs', 'sns', 'dynamodb', 'aurora', 'eventbridge', 's3', 'cloudformation', 'bedrock', 'ecs', 'cloudflare'],
+  ['lambda', 'apigw', 'sqs', 'sns', 'dynamodb', 'aurora', 'eventbridge', 's3', 'amplify', 'cloudformation', 'bedrock', 'ecs', 'cloudflare', 'workers'],
 ];

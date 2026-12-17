@@ -13,7 +13,7 @@ const n = icons.length;
   {icons.map((ic, i) => (
     <span class="ch-node" style={`--i:${i}`}>
       <span class={`ch-ico k-${iconKind(ic)}`} set:html={iconSvg(ic, iconKind(ic) === 'aws' ? (labels ? 34 : 24) : (labels ? 18 : 13))} />
-      {labels && <span class="ch-lbl">{CLOUD_ICONS[ic].name.replace(/^(Amazon|AWS) /, '')}</span>}
+      {labels && <span class="ch-lbl">{CLOUD_ICONS[ic].name.replace(/^(Amazon|AWS|Cloudflare) /, '')}</span>}
     </span>
   ))}
 </div>
