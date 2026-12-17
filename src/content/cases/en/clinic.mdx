@@ -6,13 +6,13 @@ title: "Automated patient messaging for a clinic"
 subtitle: "Lambda · SQS FIFO · Aurora · Meta Graph API"
 short: Clinic
 label: 04 — Healthcare
-period: Oct–Nov 2026
+period: Oct–Dec 2026
 summary: AI-assisted patient messaging over Messenger and Instagram, an internal web suite, and a shared patient memory for the medical directors.
 problem: A clinic that serves patients over social media needs to reply fast without the AI answering what isn’t its place, without duplicate replies when messages arrive in bursts, and with handoff to a person when needed.
 decision: Event-driven design with explicit guarantees. Intake verifies the HMAC signature and only returns 200 once SQS has confirmed. There is one FIFO queue per patient, idempotency in the database, a 4 s debounce for bursts and a “clinical gate” before the AI replies.
 role: "Sole author of all four repositories: contact center, suite, patient memory and inventory."
-result: End-to-end patient messaging over Messenger and Instagram, with handoff to staff, a manageable knowledge base, auditing, metrics and a patient monitor for the medical directors.
-stack: [Node 20 (ESM), PostgreSQL, React, Vite, AWS SAM, Lambda, API Gateway, SQS FIFO, Aurora, Meta Graph API, MCP, OpenAI, Gemini, Docker Compose]
+result: End-to-end patient messaging over Messenger and Instagram, with handoff to staff, a manageable knowledge base, auditing, metrics and a patient monitor for the medical directors. Since December the bot replies through Amazon Bedrock and deployments run from GitHub Actions.
+stack: [Node 20 (ESM), PostgreSQL, React, Vite, AWS SAM, Lambda, API Gateway, SQS FIFO, Aurora, Amazon Bedrock, Meta Graph API, MCP, OpenAI, Gemini, Docker Compose, GitHub Actions (OIDC)]
 sticker: { value: '4 s', label: 'wait to group bursts of messages' }
 tag: health
 footprint:
@@ -56,6 +56,13 @@ Node 20 with ESM and `node:http`, no frameworks. The suite uses HttpOnly, SameSi
 - **Serverless versus a single server.** I compared a single server (Lightsail), EC2, DigitalOcean, Hetzner, Azure and AWS service by service. AWS serverless won on availability: it costs about USD 25 more a month than the single server (estimate, list price), almost all of it Aurora’s minimum, but there’s no single server that can take everything down. The database and the queue sit behind adapters to avoid lock-in.
 - **A cost ceiling on Aurora:** a 0.5 ACU minimum with no pause and a 2 ACU maximum with an alarm. The test environment pauses after 10 minutes.
 - **30-day retention** for conversation text, with a scheduled purge. Less health data exposed, in exchange for losing historical detail.
+
+## December: Bedrock, continuous deployment and metrics
+
+- **The bot moved from OpenAI to Amazon Bedrock.** I compared models on 18 synthetic scenarios with the real knowledge base. `gpt-oss-120b` got 17 or 18 of 18 right, the same as `gpt-4.1-mini`, for about USD 15–19 a month at 50% of Messenger volume (estimate, list price). Patient messages no longer leave AWS, and the spend sits in the same budget.
+- **Continuous deployment with GitHub Actions and OIDC,** no stored keys. The front end publishes on every push to `main`; the back end runs its tests on every push and is deployed by hand. The infrastructure now lives in separate stacks: base, CI/CD, contact center, suite API and front end.
+- **Session summaries and top inquiry topics,** so the staff can see what patients ask about. An organisation policy (SCP) blocks creating new functions in the account, so the summary runs inside the existing purge Lambda.
+- **Knowledge base completed with the advisors’ real answers,** and long messages are sent in chunks.
 
 ## Verification
 

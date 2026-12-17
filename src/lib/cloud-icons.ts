@@ -28,6 +28,7 @@ export const CLOUD_ICONS = {
   workers: { kind: 'si', slug: 'Cloudflareworkers', name: 'Cloudflare Workers' },
   cloudflare: { kind: 'si', slug: 'Cloudflare', name: 'Cloudflare' },
   postgresql: { kind: 'si', slug: 'Postgresql', name: 'PostgreSQL' },
+  sqlite: { kind: 'si', slug: 'Sqlite', name: 'SQLite' },
   python: { kind: 'si', slug: 'Python', name: 'Python' },
   typescript: { kind: 'si', slug: 'Typescript', name: 'TypeScript' },
   node: { kind: 'si', slug: 'Nodedotjs', name: 'Node.js' },

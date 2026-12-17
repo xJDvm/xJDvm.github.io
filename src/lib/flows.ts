@@ -73,7 +73,7 @@ const es: Record<string, Flows> = {
       { icon: 'sqs', label: 'SQS FIFO', sub: 'agrupada por paciente' },
       { icon: 'aurora', label: 'Aurora', sub: 'idempotencia · debounce de 4 s', tone: 'teal' },
       { icon: 'gate', label: 'Responder', sub: 'puerta clínica · ¿hay un mensaje más nuevo?', tone: 'hot' },
-      { icon: 'bot', label: 'IA + base de conocimiento', sub: 'o traspaso a personal' },
+      { icon: 'bedrock', label: 'Amazon Bedrock + base de conocimiento', sub: 'o traspaso a personal' },
     ],
   },
   sportapp: {
@@ -162,7 +162,7 @@ const en: Record<string, Flows> = {
       { icon: 'sqs', label: 'SQS FIFO', sub: 'grouped by patient' },
       { icon: 'aurora', label: 'Aurora', sub: 'idempotency · 4 s debounce', tone: 'teal' },
       { icon: 'gate', label: 'Responder', sub: 'clinical gate · is there a newer message?', tone: 'hot' },
-      { icon: 'bot', label: 'AI + knowledge base', sub: 'or handoff to staff' },
+      { icon: 'bedrock', label: 'Amazon Bedrock + knowledge base', sub: 'or handoff to staff' },
     ],
   },
   sportapp: {

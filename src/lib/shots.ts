@@ -7,10 +7,25 @@ import gArticulo from '../assets/shots/grafika-articulo.webp';
 import gBuscar from '../assets/shots/grafika-buscar.webp';
 import gGlosario from '../assets/shots/grafika-glosario.webp';
 import gMovil from '../assets/shots/grafika-movil-inicio.webp';
+import mtHome from '../assets/shots/mt-home.png';
+import mtCaptura from '../assets/shots/mt-captura.png';
+import mtReportes from '../assets/shots/mt-reportes.png';
+import mtPlan from '../assets/shots/mt-plan.png';
+import chHome from '../assets/shots/ch-home.png';
+import chNosotros from '../assets/shots/ch-nosotros.png';
+import chHistoria from '../assets/shots/ch-historia.png';
+import chStats from '../assets/shots/ch-stats.png';
+import chRuleta from '../assets/shots/ch-ruleta.png';
+import suMetricas from '../assets/shots/suite-metricas.png';
+import suPreguntas from '../assets/shots/suite-preguntas.png';
+import suKb from '../assets/shots/suite-kb.png';
 
 /* Capturas reales tomadas en local.
    SportApp: panel web con datos de ejemplo (nombres ficticios, sin backend real).
-   Grafika: copia local del repositorio público, sin peticiones a servicios externos salvo las fuentes. */
+   Grafika: copia local del repositorio público, sin peticiones a servicios externos salvo las fuentes.
+   Money Tracker: copia local con base D1 propia y movimientos inventados.
+   Couple Hub: modo demo con la configuración de ejemplo (Alex & Sam), sin red.
+   Suite de la clínica: interfaz real con la API simulada, datos ficticios y sin nombre ni logo del cliente. */
 export type Shot = { src: ImageMetadata; url: string; alt: Record<Lang, string>; caption: Record<Lang, string> };
 
 const sportReservas: Shot = {
@@ -30,6 +45,72 @@ export const shots: Record<string, { home?: Shot; detail?: Shot }> = {
 
 /** Galerías: la primera captura es la principal; el resto se abre en el visor. */
 export const galleries: Record<string, Shot[]> = {
+  money: [
+    {
+      src: mtHome, url: 'money / inicio',
+      alt: { es: 'Captura de Money Tracker en el móvil: saldo disponible del mes, lo que entró y salió, cuentas y pagos próximos', en: 'Screenshot of Money Tracker on a phone: the month’s available balance, money in and out, accounts and upcoming payments' },
+      caption: { es: 'Inicio: el mes de un vistazo, con datos de ejemplo.', en: 'Home: the month at a glance, with sample data.' },
+    },
+    {
+      src: mtCaptura, url: 'money / registrar',
+      alt: { es: 'Captura de Money Tracker: la frase «30 flores ana + 65 cena banco» convertida en dos gastos con persona, cuenta y categoría', en: 'Screenshot of Money Tracker: the phrase “30 flores ana + 65 cena banco” turned into two expenses with person, account and category' },
+      caption: { es: 'Una frase se convierte en dos gastos antes de guardar.', en: 'One sentence becomes two expenses before saving.' },
+    },
+    {
+      src: mtReportes, url: 'money / reportes',
+      alt: { es: 'Captura de Money Tracker: balance del mes, ingresos y gastos comparados con el mes anterior y un gráfico de categorías', en: 'Screenshot of Money Tracker: monthly balance, income and spending compared with last month and a category chart' },
+      caption: { es: 'Reportes: balance y comparación con el mes anterior.', en: 'Reports: balance and a comparison with last month.' },
+    },
+    {
+      src: mtPlan, url: 'money / plan',
+      alt: { es: 'Captura de Money Tracker: pagos fijos del mes con el próximo cobro y un calendario que marca cada vencimiento', en: 'Screenshot of Money Tracker: the month’s fixed payments with the next charge and a calendar marking each due date' },
+      caption: { es: 'Pagos fijos con aviso antes de cada cobro.', en: 'Fixed payments with a reminder before each charge.' },
+    },
+  ],
+  couple: [
+    {
+      src: chHome, url: 'couple / hoy',
+      alt: { es: 'Captura de Couple Hub en el móvil: cuenta regresiva al próximo cumpleaños, accesos rápidos y la película que están viendo', en: 'Screenshot of Couple Hub on a phone: countdown to the next birthday, quick actions and the movie in progress' },
+      caption: { es: 'Hoy: la próxima fecha y qué ver, en modo demo.', en: 'Today: the next date and what to watch, in demo mode.' },
+    },
+    {
+      src: chNosotros, url: 'couple / calendario',
+      alt: { es: 'Captura de Couple Hub: calendario de fechas especiales con días restantes y un recordatorio para subir fotos de un plan', en: 'Screenshot of Couple Hub: calendar of special dates with days left and a reminder to add photos from a plan' },
+      caption: { es: 'Fechas especiales con días restantes.', en: 'Special dates with days left.' },
+    },
+    {
+      src: chHistoria, url: 'couple / historia',
+      alt: { es: 'Captura de Couple Hub: línea de tiempo con fechas próximas, películas vistas y recuerdos', en: 'Screenshot of Couple Hub: timeline with upcoming dates, watched movies and memories' },
+      caption: { es: 'La historia en una línea de tiempo.', en: 'Their story as a timeline.' },
+    },
+    {
+      src: chStats, url: 'couple / estadísticas',
+      alt: { es: 'Captura de Couple Hub: estadísticas de películas vistas, nota media de cada persona y ranking', en: 'Screenshot of Couple Hub: stats on watched movies, each person’s average rating and a ranking' },
+      caption: { es: 'Estadísticas de lo que han visto juntos.', en: 'Stats on what they have watched together.' },
+    },
+    {
+      src: chRuleta, url: 'couple / ruleta',
+      alt: { es: 'Captura de Couple Hub: ruleta con cuatro películas por ver y botón para girar', en: 'Screenshot of Couple Hub: a wheel with four movies to watch and a spin button' },
+      caption: { es: 'La ruleta para decidir qué ver.', en: 'The wheel that decides what to watch.' },
+    },
+  ],
+  clinic: [
+    {
+      src: suMetricas, url: 'suite / métricas',
+      alt: { es: 'Captura de la aplicación interna de la clínica: métricas de 30 días con mensajes, conversaciones, resueltas por el agente, derivadas y duración mediana', en: 'Screenshot of the clinic’s internal app: 30-day metrics with messages, conversations, resolved by the agent, handed off and median duration' },
+      caption: { es: 'Métricas del agente, con datos ficticios y sin marca del cliente.', en: 'Agent metrics, with made-up data and no client branding.' },
+    },
+    {
+      src: suPreguntas, url: 'suite / preguntas abiertas',
+      alt: { es: 'Captura de la aplicación interna: lista de preguntas que el agente no supo responder, con tema, canal, frecuencia y cobertura', en: 'Screenshot of the internal app: questions the agent could not answer, with topic, channel, frequency and coverage' },
+      caption: { es: 'Lo que el agente no supo responder, listo para contestar.', en: 'What the agent could not answer, ready to be answered.' },
+    },
+    {
+      src: suKb, url: 'suite / base de conocimiento',
+      alt: { es: 'Captura de la aplicación interna: base de conocimiento por categoría con estados de borrador, pendiente y en uso', en: 'Screenshot of the internal app: knowledge base by category with draft, pending and in-use states' },
+      caption: { es: 'La base de conocimiento con aprobación antes de que el agente la use.', en: 'The knowledge base, approved before the agent can use it.' },
+    },
+  ],
   sportapp: [sportDashboard, sportReservas],
   grafika: [
     {

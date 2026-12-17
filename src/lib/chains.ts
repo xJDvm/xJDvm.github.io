@@ -6,7 +6,9 @@ export const chains: Record<string, CloudIconName[]> = {
   messaging: ['webhook', 'apigw', 'sns', 'sqs', 'lambda', 'aurora'],
   dispatch: ['nextjs', 'react', 'lambda', 'dynamodb'],
   sportapp: ['expo', 'react', 'express', 'postgresql'],
-  clinic: ['instagram', 'apigw', 'sqs', 'lambda', 'aurora'],
+  money: ['phone', 'key', 'workers', 'sqlite'],
+  couple: ['react', 'phone', 'workers', 'sqlite'],
+  clinic: ['instagram', 'sqs', 'lambda', 'aurora', 'bedrock'],
   b2b: ['typescript', 'lambda', 'cloudformation', 'postgresql', 'dynamodb'],
   assistants: ['whatsapp', 'sqs', 'lambda', 'agentcore', 'claude'],
 };
