@@ -146,7 +146,7 @@ const es = {
       ],
       figures: [{ v: '25', l: 'pruebas unitarias del parser y los cobros' }, { v: '7', l: 'migraciones SQL' }],
       stack: ['TypeScript', 'Cloudflare Workers', 'D1 (SQLite)', 'WebAuthn', 'Web Push', 'PWA', 'GitHub Actions'],
-      link: 'https://github.com/xJDvm/jd-money-tracker', gallery: 'money',
+      gallery: 'money',
     },
     {
       id: 'couple', year: '2026', title: 'Couple Hub · app privada para dos', kind: 'Producto propio · código abierto', role: 'Autor',
@@ -159,7 +159,7 @@ const es = {
       ],
       figures: [{ v: '9', l: 'migraciones SQL' }, { v: '0', l: 'servidores propios' }],
       stack: ['React 19', 'Vite', 'TypeScript', 'Cloudflare Workers', 'D1', 'R2', 'WebAuthn', 'Web Push', 'PWA'],
-      link: 'https://github.com/xJDvm/juandi-leli-hub', gallery: 'couple',
+      gallery: 'couple',
     },
     {
       id: 'clinic', year: '2026', title: 'Atención automatizada para una clínica', kind: 'Full-stack en AWS · cliente', role: 'Autor único',
@@ -393,7 +393,7 @@ const en: Dict = {
       ],
       figures: [{ v: '25', l: 'unit tests for the parser and billing' }, { v: '7', l: 'SQL migrations' }],
       stack: ['TypeScript', 'Cloudflare Workers', 'D1 (SQLite)', 'WebAuthn', 'Web Push', 'PWA', 'GitHub Actions'],
-      link: 'https://github.com/xJDvm/jd-money-tracker', gallery: 'money',
+      gallery: 'money',
     },
     {
       id: 'couple', year: '2026', title: 'Couple Hub · a private app for two', kind: 'Own product · open source', role: 'Author',
@@ -406,7 +406,7 @@ const en: Dict = {
       ],
       figures: [{ v: '9', l: 'SQL migrations' }, { v: '0', l: 'servers to run' }],
       stack: ['React 19', 'Vite', 'TypeScript', 'Cloudflare Workers', 'D1', 'R2', 'WebAuthn', 'Web Push', 'PWA'],
-      link: 'https://github.com/xJDvm/juandi-leli-hub', gallery: 'couple',
+      gallery: 'couple',
     },
     {
       id: 'clinic', year: '2026', title: 'Automated patient service for a clinic', kind: 'Full-stack on AWS · client', role: 'Sole author',
