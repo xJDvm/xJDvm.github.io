@@ -3,7 +3,7 @@ export const LANGS: Lang[] = ['es', 'en'];
 
 export const EMAIL = 'juandiegovaldesm03@gmail.com';
 export const GITHUB = 'https://github.com/xJDvm';
-export const LINKEDIN = 'https://www.linkedin.com/in/juan-diego-vald%C3%A9s-637981278/';
+export const LINKEDIN = 'https://www.linkedin.com/in/juan-diego-vald%C3%A9s-merch%C3%A1n-637981278/';
 // TODO(usuario): añadir el CV en PDF cuando esté actualizado.
 // export const CV_URL = '';
 
@@ -228,7 +228,7 @@ const es = {
       award: { label: 'Ganador del Nexus Challenge 2026', text: 'Bot de ventas completo, con carrito y flujo de compra. Organizado por Intelix y AWS Kiro.' },
     },
     {
-      when: '2025 – hoy', title: 'Desarrollador full-stack independiente', org: 'Clientes propios',
+      when: '2022 – hoy', title: 'Desarrollador full-stack independiente', org: 'Clientes propios',
       summary: 'Proyectos para clientes pequeños: diseño la arquitectura, construyo el producto y lo entrego documentado.',
       points: [
         'Atención automatizada para una clínica, como autor único: contact center con IA en Amazon Bedrock, suite interna, memoria de pacientes e inventario, con despliegue continuo por GitHub Actions.',
@@ -247,7 +247,7 @@ const es = {
   eduH: 'Formación',
   education: [
     { when: '2022–2025', what: 'Ingeniería en Computación', where: 'Universidad José Antonio Páez (UJAP)', status: 'Graduado' },
-    { when: '2020–2024', what: 'TSU en Informática', where: 'Universidad Tecnológica del Centro (UNITEC)', status: 'Graduado' },
+    { when: '2020–2024', what: 'TSU en Ingeniería en Información', where: 'Universidad Tecnológica del Centro (UNITEC)', status: 'Graduado' },
     { when: '2021 – hoy', what: 'Rutas de desarrollo backend', where: 'Platzi' },
   ] as Edu[],
   langsH: 'Idiomas',
@@ -475,7 +475,7 @@ const en: Dict = {
       award: { label: 'Winner, Nexus Challenge 2026', text: 'A complete sales bot with cart and checkout flow. Organised by Intelix and AWS Kiro.' },
     },
     {
-      when: '2025 – now', title: 'Independent full-stack developer', org: 'Own clients',
+      when: '2022 – now', title: 'Independent full-stack developer', org: 'Own clients',
       summary: 'Projects for small clients: I design the architecture, build the product and hand it over documented.',
       points: [
         'Automated patient service for a clinic, as sole author: contact center with AI on Amazon Bedrock, internal suite, patient memory and inventory, with continuous deployment through GitHub Actions.',
@@ -494,7 +494,7 @@ const en: Dict = {
   eduH: 'Education',
   education: [
     { when: '2022–2025', what: 'B.S. Computer Engineering', where: 'Universidad José Antonio Páez (UJAP)', status: 'Graduated' },
-    { when: '2020–2024', what: 'Associate degree in Computing', where: 'Universidad Tecnológica del Centro (UNITEC)', status: 'Graduated' },
+    { when: '2020–2024', what: 'Associate degree in Information Engineering', where: 'Universidad Tecnológica del Centro (UNITEC)', status: 'Graduated' },
     { when: '2021 – now', what: 'Back-end development tracks', where: 'Platzi' },
   ],
   langsH: 'Languages',
