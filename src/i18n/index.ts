@@ -3,7 +3,7 @@ export const LANGS: Lang[] = ['es', 'en'];
 
 export const EMAIL = 'juandiegovaldesm03@gmail.com';
 export const GITHUB = 'https://github.com/xJDvm';
-export const LINKEDIN = 'https://www.linkedin.com/in/juan-diego-vald%C3%A9s-merch%C3%A1n-637981278/';
+export const LINKEDIN = 'https://www.linkedin.com/in/juan-diego-vald%C3%A9s-637981278/';
 // TODO(usuario): añadir el CV en PDF cuando esté actualizado.
 // export const CV_URL = '';
 
