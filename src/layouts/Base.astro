@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { dict, paths, EMAIL, GITHUB, LINKEDIN, type Lang } from '../i18n';
+import { dict, paths, EMAIL, GITHUB, LINKEDIN, VISITS_ENDPOINT, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -113,6 +113,7 @@ const person = {
         <span class="foot-links">
           <a href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
           <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
+          {VISITS_ENDPOINT && <a href={paths.privacy(lang)}>{t.privacy.link}</a>}
           <a href="#main">{t.top}</a>
         </span>
       </div>
@@ -121,5 +122,10 @@ const person = {
     <script>
       import '../scripts/site';
     </script>
+    {VISITS_ENDPOINT && (
+      <script>
+        import '../scripts/visit';
+      </script>
+    )}
   </body>
 </html>

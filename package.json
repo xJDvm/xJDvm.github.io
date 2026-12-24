@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "scan": "node scripts/a11y-scan.mjs",
-    "brand": "node scripts/brand-assets.mjs"
+    "brand": "node scripts/brand-assets.mjs",
+    "visits": "npx wrangler d1 execute portfolio-visits --remote --config worker/wrangler.toml --command \"SELECT at, path, ref, referrer, country, city, network, device, lang FROM visits ORDER BY id DESC LIMIT 50\""
   },
   "dependencies": {
     "@astrojs/mdx": "4.3.14",

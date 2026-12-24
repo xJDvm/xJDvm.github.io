@@ -24,6 +24,21 @@ node scripts/make-images.mjs                # regenera public/og.png y apple-tou
 - **Capturas reales:** `src/assets/shots/` y `src/lib/shots.ts` (`galleries`). En la portada se abren con «Ver capturas».
 - **Diseño:** `src/styles/global.css` (tokens claro/oscuro documentados arriba del archivo). Rojo de marca solo en el botón principal y acentos; tipografía Instrument Sans + JetBrains Mono.
 
+## Registro de visitas
+
+Una petición por navegador (`src/scripts/visit.ts`) a un Cloudflare Worker con D1 (`worker/`). Sin cookies ni IP guardada; las filas se borran a los 12 meses. Está apagado mientras `PUBLIC_VISITS_ENDPOINT` esté vacía. Si cambia lo que se guarda, hay que actualizar `privacy` en `src/i18n/index.ts`.
+
+```bash
+npx wrangler login
+npx wrangler d1 create portfolio-visits     # copiar database_id en worker/wrangler.toml
+npx wrangler d1 execute portfolio-visits --remote --config worker/wrangler.toml --file worker/schema.sql
+npx wrangler deploy --config worker/wrangler.toml
+gh variable set PUBLIC_VISITS_ENDPOINT --body https://portfolio-visits.<cuenta>.workers.dev
+npm run visits                               # últimas 50 visitas
+```
+
+Enlaces por destinatario: `https://xjdvm.github.io/?ref=empresa-x`.
+
 ## Pendiente de confirmar por el usuario
 
 - **Experiencia.** El sitio dice 4 años de experiencia construyendo software (dato del usuario, noviembre de 2026); hay que actualizarlo con el tiempo en `src/i18n/index.ts` (pruebas del hero, experiencia y sobre mí). La home muestra 3 casos destacados (los de `order` 1 a 3) y el resto en una fila; «Cómo sé que funciona» sale del campo `evidence` del caso (solo evidencia verificable).

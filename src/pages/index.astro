@@ -16,10 +16,13 @@ import '../styles/global.css';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="robots" content="noindex" />
     <script is:inline>
+      /* Conserva ?ref=… y el referente externo, que la redirección perdería. */
+      var q = location.search + location.hash;
+      try { if (document.referrer) sessionStorage.setItem('entry-ref', document.referrer); } catch (e) {}
       try {
         var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
-        location.replace(/^en\b/i.test(l) ? '/en/' : '/es/');
-      } catch (e) { location.replace('/es/'); }
+        location.replace(/^en\b/i.test(l) ? '/en/' + q : '/es/' + q);
+      } catch (e) { location.replace('/es/' + q); }
     </script>
     <noscript><meta http-equiv="refresh" content="0; url=/es/" /></noscript>
   </head>

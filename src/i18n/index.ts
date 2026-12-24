@@ -1,6 +1,8 @@
 export type Lang = 'es' | 'en';
 export const LANGS: Lang[] = ['es', 'en'];
 
+/* URL del receptor de visitas (worker/). Vacía = sin registro, sin enlace ni página de privacidad. */
+export const VISITS_ENDPOINT: string = import.meta.env.PUBLIC_VISITS_ENDPOINT ?? '';
 export const EMAIL = 'juandiegovaldesm03@gmail.com';
 export const GITHUB = 'https://github.com/xJDvm';
 export const LINKEDIN = 'https://www.linkedin.com/in/juan-diego-vald%C3%A9s-merch%C3%A1n-637981278/';
@@ -19,6 +21,7 @@ export const caseSlug = (l: Lang, key: string) => CASE_SLUGS[key]?.[l] ?? key;
 
 export const paths = {
   home: (l: Lang) => `/${l}/`,
+  privacy: (l: Lang) => (l === 'es' ? '/es/privacidad/' : '/en/privacy/'),
   case: (l: Lang, key: string) => (l === 'es' ? `/es/proyectos/${caseSlug('es', key)}/` : `/en/projects/${caseSlug('en', key)}/`),
 };
 
@@ -274,6 +277,20 @@ const es = {
   top: 'Volver arriba',
   builtWith: 'Diseñado y programado por mí con Astro.',
   source: 'Ver el código',
+  privacy: {
+    link: 'Privacidad',
+    title: 'Privacidad',
+    intro: 'Registro la primera visita desde cada navegador para saber si el portafolio se está viendo y desde dónde. No uso cookies ni servicios de publicidad.',
+    sections: [
+      { h: 'Qué se guarda', list: ['Fecha y hora, y página de entrada.', 'Sitio desde el que llegaste (solo el dominio) y el código ref del enlace, si lo tiene. Ese código puede indicar a qué empresa le envié el enlace.', 'Idioma del navegador y si la pantalla es de móvil o de escritorio.', 'País y ciudad aproximados, y organización dueña de la red (por ejemplo, tu operador o tu empresa).'], p: '' },
+      { h: 'Qué no se guarda', p: 'Ni tu nombre, ni tu dirección IP, ni un identificador que permita seguirte. La IP se usa solo en el momento de la petición, para obtener la ubicación aproximada y limitar abusos.', list: [] as string[] },
+      { h: 'Dónde y cuánto tiempo', p: 'Los datos se guardan en Cloudflare, solo los consulto yo y se borran a los 12 meses. En tu navegador queda una marca local para no repetir el registro.', list: [] as string[] },
+      { h: 'Cómo evitarlo', p: 'Si tu navegador envía Do Not Track o Global Privacy Control, no se registra nada. También puedes desactivarlo aquí para este navegador; no borra una visita ya registrada.', list: [] as string[] },
+    ],
+    off: 'No registrar mis visitas',
+    on: 'Registro desactivado. Volver a activar',
+    contact: 'Para cualquier duda, escríbeme a',
+  },
 
   lbClose: 'Cerrar', lbPrev: 'Anterior', lbNext: 'Siguiente', lbOpen: 'Ampliar captura',
   galleryLabel: 'Capturas',
@@ -521,6 +538,20 @@ const en: Dict = {
   top: 'Back to top',
   builtWith: 'Designed and built by me with Astro.',
   source: 'View source',
+  privacy: {
+    link: 'Privacy',
+    title: 'Privacy',
+    intro: 'I record the first visit from each browser to know whether this portfolio is being seen and from where. I use no cookies and no advertising services.',
+    sections: [
+      { h: 'What is stored', list: ['Date and time, and the page you landed on.', 'The site you came from (domain only) and the link’s ref code, if it has one. That code may indicate which company I sent the link to.', 'Browser language and whether the screen is mobile or desktop.', 'Approximate country and city, and the organization that owns the network (for example, your provider or your company).'], p: '' },
+      { h: 'What is not stored', p: 'Not your name, your IP address, or any identifier that could follow you. The IP is used only while the request is handled, to get the approximate location and limit abuse.', list: [] as string[] },
+      { h: 'Where and for how long', p: 'The data is stored on Cloudflare, only I look at it, and it is deleted after 12 months. A local marker stays in your browser so the visit is not recorded again.', list: [] as string[] },
+      { h: 'How to opt out', p: 'If your browser sends Do Not Track or Global Privacy Control, nothing is recorded. You can also turn it off here for this browser; this does not delete a visit already recorded.', list: [] as string[] },
+    ],
+    off: 'Do not record my visits',
+    on: 'Recording is off. Turn it back on',
+    contact: 'If you have any questions, write to me at',
+  },
 
   lbClose: 'Close', lbPrev: 'Previous', lbNext: 'Next', lbOpen: 'Enlarge screenshot',
   galleryLabel: 'Screenshots',
