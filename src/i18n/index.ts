@@ -100,7 +100,7 @@ const es = {
   pointsLabel: 'Puntos clave',
   projects: [
     {
-      id: 'messaging', year: '2024–2026', title: 'Integración de mensajería para ventas B2B', kind: 'Backend serverless · cliente retail', role: 'Desarrollador principal',
+      id: 'messaging', year: '2024–2025', title: 'Integración de mensajería para ventas B2B', kind: 'Backend serverless · cliente retail', role: 'Desarrollador principal',
       area: ['cloud'],
       desc: 'Backend que conecta el canal de ventas a empresas de un cliente retail (en Respond.io) con sus sistemas internos. Cada evento de mensajes, contactos y conversaciones entra por API Gateway, se reparte por SNS a colas SQS independientes, lo procesa una Lambda y termina en Aurora PostgreSQL.',
       points: [
@@ -187,7 +187,7 @@ const es = {
       stack: ['TypeScript', 'AWS Lambda', 'AWS CDK', 'PostgreSQL', 'Drizzle', 'Zod', 'DynamoDB'],
     },
     {
-      id: 'assistants', year: '2026', title: 'Asistentes de IA para atención al cliente', kind: 'IA aplicada · cliente retail', role: 'Autor único',
+      id: 'assistants', year: '2025–2026', title: 'Asistentes de IA para atención al cliente', kind: 'IA aplicada · cliente retail', role: 'Autor único',
       area: ['ai', 'cloud'],
       desc: 'Tres asistentes que atienden ventas, recepción y soporte por WhatsApp y web, gobernados como código, y la migración del asistente de ventas a Amazon Bedrock AgentCore.',
       points: [
@@ -347,7 +347,7 @@ const en: Dict = {
   pointsLabel: 'Highlights',
   projects: [
     {
-      id: 'messaging', year: '2024–2026', title: 'Messaging integration for B2B sales', kind: 'Serverless back end · retail client', role: 'Lead developer',
+      id: 'messaging', year: '2024–2025', title: 'Messaging integration for B2B sales', kind: 'Serverless back end · retail client', role: 'Lead developer',
       area: ['cloud'],
       desc: 'The back end that connects a retail client’s business-sales channel (on Respond.io) to its internal systems. Every message, contact and conversation event comes in through API Gateway, fans out through SNS to independent SQS queues, is processed by a Lambda and lands in Aurora PostgreSQL.',
       points: [
@@ -434,7 +434,7 @@ const en: Dict = {
       stack: ['TypeScript', 'AWS Lambda', 'AWS CDK', 'PostgreSQL', 'Drizzle', 'Zod', 'DynamoDB'],
     },
     {
-      id: 'assistants', year: '2026', title: 'AI assistants for customer service', kind: 'Applied AI · retail client', role: 'Sole author',
+      id: 'assistants', year: '2025–2026', title: 'AI assistants for customer service', kind: 'Applied AI · retail client', role: 'Sole author',
       area: ['ai', 'cloud'],
       desc: 'Three assistants for sales, reception and support over WhatsApp and web, governed as code, and the migration of the sales assistant to Amazon Bedrock AgentCore.',
       points: [
