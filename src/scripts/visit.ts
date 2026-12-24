@@ -1,5 +1,5 @@
-/* Registro de visitas propio: una petición por navegador, sin cookies ni identificadores.
-   Solo se repite si se llega con un ?ref= distinto. Respeta Do Not Track y Global Privacy Control.
+/* Registro de visitas propio: una petición por visita, sin cookies ni identificadores.
+   Una visita es una sesión de pestaña: recargar o cambiar de página no cuenta otra vez, salvo con un ?ref= distinto. Respeta Do Not Track y Global Privacy Control.
    Qué se guarda y cuánto tiempo: página de privacidad y worker/index.js. */
 import { VISITS_ENDPOINT } from '../i18n';
 
@@ -15,7 +15,7 @@ async function record() {
   if (localStorage.getItem(OPT_OUT)) return;
 
   const ref = (new URLSearchParams(location.search).get('ref') ?? '').slice(0, 64);
-  const sent = localStorage.getItem(SENT);
+  const sent = sessionStorage.getItem(SENT);
   if (sent !== null && (!ref || ref === sent)) return;
 
   /* La raíz redirige por idioma y deja aquí el referente original. Solo se envía el dominio. */
@@ -35,7 +35,7 @@ async function record() {
       device: matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop',
     }),
   });
-  if (res.ok) localStorage.setItem(SENT, ref);
+  if (res.ok) sessionStorage.setItem(SENT, ref);
 }
 
 /* La analítica nunca debe afectar a la página: sin red o sin almacenamiento, no pasa nada. */

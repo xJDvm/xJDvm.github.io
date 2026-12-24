@@ -26,7 +26,7 @@ node scripts/make-images.mjs                # regenera public/og.png y apple-tou
 
 ## Registro de visitas
 
-Una petición por navegador (`src/scripts/visit.ts`) a un Cloudflare Worker con D1 (`worker/`). Sin cookies ni IP guardada; las filas se borran a los 12 meses. Está apagado mientras `PUBLIC_VISITS_ENDPOINT` esté vacía. Si cambia lo que se guarda, hay que actualizar `privacy` en `src/i18n/index.ts`.
+Una petición por visita, es decir, por sesión de pestaña (`src/scripts/visit.ts`), a un Cloudflare Worker con D1 (`worker/`). Sin cookies ni IP guardada; las filas se borran a los 12 meses. Está apagado mientras `PUBLIC_VISITS_ENDPOINT` esté vacía. Si cambia lo que se guarda, hay que actualizar `privacy` en `src/i18n/index.ts`.
 
 ```bash
 npx wrangler login

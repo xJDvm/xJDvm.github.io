@@ -280,12 +280,12 @@ const es = {
   privacy: {
     link: 'Privacidad',
     title: 'Privacidad',
-    intro: 'Registro la primera visita desde cada navegador para saber si el portafolio se está viendo y desde dónde. No uso cookies ni servicios de publicidad.',
+    intro: 'Registro cada visita para saber si el portafolio se está viendo y desde dónde. No uso cookies ni servicios de publicidad.',
     sections: [
       { h: 'Qué se guarda', list: ['Fecha y hora, y página de entrada.', 'Sitio desde el que llegaste (solo el dominio) y el código ref del enlace, si lo tiene. Ese código puede indicar a qué empresa le envié el enlace.', 'Idioma del navegador y si la pantalla es de móvil o de escritorio.', 'País y ciudad aproximados, y organización dueña de la red (por ejemplo, tu operador o tu empresa).'], p: '' },
       { h: 'Qué no se guarda', p: 'Ni tu nombre, ni tu dirección IP, ni un identificador que permita seguirte. La IP se usa solo en el momento de la petición, para obtener la ubicación aproximada y limitar abusos.', list: [] as string[] },
-      { h: 'Dónde y cuánto tiempo', p: 'Los datos se guardan en Cloudflare, solo los consulto yo y se borran a los 12 meses. En tu navegador queda una marca local para no repetir el registro.', list: [] as string[] },
-      { h: 'Cómo evitarlo', p: 'Si tu navegador envía Do Not Track o Global Privacy Control, no se registra nada. También puedes desactivarlo aquí para este navegador; no borra una visita ya registrada.', list: [] as string[] },
+      { h: 'Dónde y cuánto tiempo', p: 'Los datos se guardan en Cloudflare, solo los consulto yo y se borran a los 12 meses. En tu navegador queda una marca temporal, que se borra al cerrar la pestaña, para no contar dos veces la misma visita.', list: [] as string[] },
+      { h: 'Cómo evitarlo', p: 'Si tu navegador envía Do Not Track o Global Privacy Control, no se registra nada. También puedes desactivarlo aquí para este navegador; no borra las visitas ya registradas.', list: [] as string[] },
     ],
     off: 'No registrar mis visitas',
     on: 'Registro desactivado. Volver a activar',
@@ -541,12 +541,12 @@ const en: Dict = {
   privacy: {
     link: 'Privacy',
     title: 'Privacy',
-    intro: 'I record the first visit from each browser to know whether this portfolio is being seen and from where. I use no cookies and no advertising services.',
+    intro: 'I record each visit to know whether this portfolio is being seen and from where. I use no cookies and no advertising services.',
     sections: [
       { h: 'What is stored', list: ['Date and time, and the page you landed on.', 'The site you came from (domain only) and the link’s ref code, if it has one. That code may indicate which company I sent the link to.', 'Browser language and whether the screen is mobile or desktop.', 'Approximate country and city, and the organization that owns the network (for example, your provider or your company).'], p: '' },
       { h: 'What is not stored', p: 'Not your name, your IP address, or any identifier that could follow you. The IP is used only while the request is handled, to get the approximate location and limit abuse.', list: [] as string[] },
-      { h: 'Where and for how long', p: 'The data is stored on Cloudflare, only I look at it, and it is deleted after 12 months. A local marker stays in your browser so the visit is not recorded again.', list: [] as string[] },
-      { h: 'How to opt out', p: 'If your browser sends Do Not Track or Global Privacy Control, nothing is recorded. You can also turn it off here for this browser; this does not delete a visit already recorded.', list: [] as string[] },
+      { h: 'Where and for how long', p: 'The data is stored on Cloudflare, only I look at it, and it is deleted after 12 months. A temporary marker stays in your browser until you close the tab, so the same visit is not counted twice.', list: [] as string[] },
+      { h: 'How to opt out', p: 'If your browser sends Do Not Track or Global Privacy Control, nothing is recorded. You can also turn it off here for this browser; this does not delete visits already recorded.', list: [] as string[] },
     ],
     off: 'Do not record my visits',
     on: 'Recording is off. Turn it back on',
