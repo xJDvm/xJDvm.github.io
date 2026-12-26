@@ -165,6 +165,18 @@ const es = {
       gallery: 'couple',
     },
     {
+      id: 'show3d', year: '2026', title: 'Presentación 3D interactiva', kind: 'Producto propio · repositorio público', role: 'Autor',
+      area: ['fullstack', 'cloud'],
+      desc: 'Una historia contada en 3D en el navegador: un narrador animado la cuenta con voz grabada, quien presenta avanza con el teclado y el público participa desde su teléfono tras escanear un código QR.',
+      points: [
+        'La pantalla grande y los teléfonos se sincronizan en tiempo real por WebSockets, con una sala por Durable Object en Cloudflare.',
+        'Cada acto pide algo distinto al público: tocar para construir un puente, lanzar aviones de papel, votar o dejar un deseo.',
+        'El motor está separado del contenido: cada quien cuenta su historia en una carpeta que git ignora, con guías para Claude Code.',
+      ],
+      stack: ['TypeScript', 'Three.js', 'Vite', 'Cloudflare Workers', 'Durable Objects', 'WebSockets', 'Web Audio'],
+      gallery: 'show3d', link: 'https://github.com/xJDvm/interactive-3d-presentation',
+    },
+    {
       id: 'clinic', year: '2026', title: 'Atención automatizada para una clínica', kind: 'Full-stack en AWS · cliente', role: 'Autor único',
       area: ['fullstack', 'cloud', 'ai'],
       desc: 'Atención a pacientes por Messenger e Instagram con IA, una aplicación web interna para el equipo y una memoria compartida de pacientes para los directores médicos, en cuatro repositorios.',
@@ -424,6 +436,18 @@ const en: Dict = {
       figures: [{ v: '9', l: 'SQL migrations' }, { v: '0', l: 'servers to run' }],
       stack: ['React 19', 'Vite', 'TypeScript', 'Cloudflare Workers', 'D1', 'R2', 'WebAuthn', 'Web Push', 'PWA'],
       gallery: 'couple',
+    },
+    {
+      id: 'show3d', year: '2026', title: 'Interactive 3D presentation', kind: 'Own product · public repository', role: 'Author',
+      area: ['fullstack', 'cloud'],
+      desc: 'A story told in 3D in the browser: an animated narrator tells it with a recorded voice, the presenter advances with the keyboard and the audience joins from their phones by scanning a QR code.',
+      points: [
+        'The big screen and the phones stay in sync in real time over WebSockets, with one Durable Object room on Cloudflare.',
+        'Each act asks the audience for something different: tap to build a bridge, throw paper planes, vote or leave a wish.',
+        'The engine is separate from the content: you tell your own story in a git-ignored folder, with guides for Claude Code.',
+      ],
+      stack: ['TypeScript', 'Three.js', 'Vite', 'Cloudflare Workers', 'Durable Objects', 'WebSockets', 'Web Audio'],
+      gallery: 'show3d', link: 'https://github.com/xJDvm/interactive-3d-presentation',
     },
     {
       id: 'clinic', year: '2026', title: 'Automated patient service for a clinic', kind: 'Full-stack on AWS · client', role: 'Sole author',

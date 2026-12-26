@@ -19,12 +19,18 @@ import chRuleta from '../assets/shots/ch-ruleta.png';
 import suMetricas from '../assets/shots/suite-metricas.png';
 import suPreguntas from '../assets/shots/suite-preguntas.png';
 import suKb from '../assets/shots/suite-kb.png';
+import p3dPortada from '../assets/shots/p3d-portada.webp';
+import p3dMundos from '../assets/shots/p3d-mundos.webp';
+import p3dPuente from '../assets/shots/p3d-puente.webp';
+import p3dFotos from '../assets/shots/p3d-fotos.webp';
+import p3dTelefonos from '../assets/shots/p3d-telefonos.webp';
 
 /* Capturas reales tomadas en local.
    SportApp: panel web con datos de ejemplo (nombres ficticios, sin backend real).
    Grafika: copia local del repositorio público, sin peticiones a servicios externos salvo las fuentes.
    Money Tracker: copia local con base D1 propia y movimientos inventados.
    Couple Hub: modo demo con la configuración de ejemplo (Alex & Sam), sin red.
+   Presentación 3D: build local con el contenido de ejemplo (inventado) del repositorio.
    Suite de la clínica: interfaz real con la API simulada, datos ficticios y sin nombre ni logo del cliente. */
 export type Shot = { src: ImageMetadata; url: string; alt: Record<Lang, string>; caption: Record<Lang, string> };
 
@@ -92,6 +98,33 @@ export const galleries: Record<string, Shot[]> = {
       src: chRuleta, url: 'couple / ruleta',
       alt: { es: 'Captura de Couple Hub: ruleta con cuatro películas por ver y botón para girar', en: 'Screenshot of Couple Hub: a wheel with four movies to watch and a spin button' },
       caption: { es: 'La ruleta para decidir qué ver.', en: 'The wheel that decides what to watch.' },
+    },
+  ],
+  show3d: [
+    {
+      src: p3dPortada, url: 'presentación / inicio',
+      alt: { es: 'Captura de la presentación 3D: la Luna con gorro de dormir junto a un libro titulado «Nuestra historia», entre nubes de noche', en: 'Screenshot of the 3D presentation: the Moon in a nightcap next to a book titled “Nuestra historia”, among night clouds' },
+      caption: { es: 'El narrador abre el cuento, con contenido de ejemplo.', en: 'The narrator opens the story, with sample content.' },
+    },
+    {
+      src: p3dMundos, url: 'presentación / primer acto',
+      alt: { es: 'Captura de la presentación 3D: el libro abierto con un paisaje desplegable y el rótulo «Dos mundos»', en: 'Screenshot of the 3D presentation: the open book with a pop-up landscape and the act title' },
+      caption: { es: 'El libro se abre en el primer acto.', en: 'The book opens for the first act.' },
+    },
+    {
+      src: p3dPuente, url: 'presentación / recuerdos',
+      alt: { es: 'Captura de la presentación 3D: dos islas flotantes unidas por un puente colgante y el narrador a un lado', en: 'Screenshot of the 3D presentation: two floating islands joined by a rope bridge, with the narrator beside them' },
+      caption: { es: 'El puente que construye el público desde sus teléfonos.', en: 'The bridge the audience builds from their phones.' },
+    },
+    {
+      src: p3dFotos, url: 'presentación / fotos',
+      alt: { es: 'Captura de la presentación 3D: fotos de ejemplo colgadas en un tendedero con luces sobre una isla flotante', en: 'Screenshot of the 3D presentation: sample photos hanging on a lit clothesline on a floating island' },
+      caption: { es: 'Las fotos, con imágenes de relleno.', en: 'The photos, with placeholder images.' },
+    },
+    {
+      src: p3dTelefonos, url: 'teléfono / invitados',
+      alt: { es: 'Capturas de dos teléfonos: uno pide nombre y color para convertirse en luciérnaga y otro saluda y explica cómo moverla', en: 'Screenshots of two phones: one asks for a name and color to become a firefly, the other says hello and explains how to move it' },
+      caption: { es: 'Los invitados entran desde un QR.', en: 'Guests join from a QR code.' },
     },
   ],
   clinic: [

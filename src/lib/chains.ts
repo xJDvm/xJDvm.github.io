@@ -8,6 +8,7 @@ export const chains: Record<string, CloudIconName[]> = {
   sportapp: ['expo', 'react', 'express', 'postgresql'],
   money: ['phone', 'key', 'workers', 'sqlite'],
   couple: ['react', 'phone', 'workers', 'sqlite'],
+  show3d: ['phone', 'workers', 'typescript'],
   clinic: ['instagram', 'sqs', 'lambda', 'aurora', 'bedrock'],
   b2b: ['typescript', 'lambda', 'cloudformation', 'postgresql', 'dynamodb'],
   assistants: ['whatsapp', 'sqs', 'lambda', 'agentcore', 'claude'],
