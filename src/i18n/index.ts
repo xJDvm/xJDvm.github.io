@@ -165,7 +165,7 @@ const es = {
       gallery: 'couple',
     },
     {
-      id: 'show3d', year: '2026', title: 'Presentación 3D interactiva', kind: 'Producto propio · repositorio público', role: 'Autor',
+      id: 'show3d', year: '2026', title: 'Presentación 3D interactiva', kind: 'Producto propio · código abierto', role: 'Autor',
       area: ['fullstack', 'cloud'],
       desc: 'Una historia contada en 3D en el navegador: un narrador animado la cuenta con voz grabada, quien presenta avanza con el teclado y el público participa desde su teléfono tras escanear un código QR.',
       points: [
@@ -438,7 +438,7 @@ const en: Dict = {
       gallery: 'couple',
     },
     {
-      id: 'show3d', year: '2026', title: 'Interactive 3D presentation', kind: 'Own product · public repository', role: 'Author',
+      id: 'show3d', year: '2026', title: 'Interactive 3D presentation', kind: 'Own product · open source', role: 'Author',
       area: ['fullstack', 'cloud'],
       desc: 'A story told in 3D in the browser: an animated narrator tells it with a recorded voice, the presenter advances with the keyboard and the audience joins from their phones by scanning a QR code.',
       points: [
